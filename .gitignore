@@ -1,0 +1,68 @@
+# --- Scratch / exploration files (not kept in VCS) ---
+document/_tmp_*
+document/sample_*
+document/crop_*
+document/scrape/_wider_*
+document/scrape/_tmp_*
+
+# Crop index log (regenerated on every crop run)
+document/scrape/crops/crops_index.tsv
+document/scrape/fetch.log
+
+# --- IDE / editor ---
+.idea/
+.vscode/
+*.iml
+*.swp
+*~
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Flutter (일부 향후 대비) ---
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+pubspec.lock
+
+# Android
+**/android/.gradle/
+**/android/captures/
+**/android/gradlew
+**/android/gradlew.bat
+**/android/local.properties
+**/android/**/GeneratedPluginRegistrant.java
+**/android/key.properties
+*.jks
+
+# iOS / macOS
+**/ios/Flutter/App.framework
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/app.flx
+**/ios/Flutter/app.zip
+**/ios/Flutter/flutter_assets/
+**/ios/ServiceDefinitions.json
+**/ios/Runner/GeneratedPluginRegistrant.*
+**/ios/Pods/
+**/macos/Flutter/GeneratedPluginRegistrant.swift
+**/macos/Flutter/ephemeral/
+**/Podfile.lock
+
+# Windows
+**/windows/flutter/generated_plugin_registrant.*
+**/windows/flutter/ephemeral/
+
+# Coverage / test output
+coverage/
+test/.test_coverage.dart
+
+# --- Claude Code 설정 (개인 환경) ---
+.claude/

@@ -1,93 +1,139 @@
-# erum_manna
+# 만나 (Manna) — 성경읽기 앱
 
+> 이룸교회 성경통독 프로그램 "만나"를 위한 Flutter 크로스플랫폼 앱
 
+**만나** 는 광야의 이스라엘 백성에게 매일 아침 내려진 하늘의 양식이면서,
+동시에 "만나다(meet)"라는 말이기도 합니다.
+이 앱은 매일의 말씀을 통해 하나님을 만나는 여정을 도와줍니다.
 
-## Getting started
+---
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## 프로젝트 상태
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+현재 기획 + 자료 수집 단계입니다. Flutter 구현은 아직 시작하지 않았습니다.
 
-## Add your files
+| 단계 | 상태 |
+|------|------|
+| 기획서 작성 | 완료 — `document/만나_성경읽기앱_기획서-1.md` |
+| 기획서 검토 | 완료 — 시편 배분/윤년/월화 누락 등 이슈 식별 |
+| 주보 이미지 수집 | 완료 — 77주(2024-11-03 ~ 2026-04-19) |
+| 성경 일정 표 크롭 | 완료 — 우측 하단 자동 추출 |
+| OCR / JSON 생성 | 진행 예정 |
+| Flutter 구현 | 진행 예정 |
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## 저장소 구조
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/public_app1/erum_manna.git
-git branch -M main
-git push -uf origin main
+manna/
+├── README.md                   # 이 문서
+├── CHANGELOG.md                # 변경 이력
+├── LICENSE                     # MIT
+├── .gitignore
+└── document/
+    ├── 만나_성경읽기앱_기획서-1.md   # 초기 기획서
+    └── scrape/                       # 주보 스크랩 자동화
+        ├── extract_posts.sh          # 게시판 목록에서 글번호+날짜 추출
+        ├── fetch_posts_and_images.sh # 본문 HTML 다운로드 + 이미지 URL 추출 + 다운로드
+        ├── apply_corrections.sh      # 날짜 오타(연도) 정정
+        ├── crop_bible_region.ps1     # 우측 하단 성경 일정 표 자동 크롭
+        ├── corrections.tsv           # 정정 대상 목록
+        ├── posts.tsv                 # (date, document_srl) 리스트
+        ├── images.tsv                # (date, idx, image_url) 리스트
+        ├── html/                     # 수집된 원본 HTML 스냅샷
+        ├── images/                   # 수집된 원본 JPG (공개 교회 주보)
+        └── crops/                    # 성경 일정 표 영역 크롭 결과 PNG
 ```
 
-## Integrate with your tools
+## 데이터 수집 파이프라인
 
-* [Set up project integrations](https://gitlab.com/public_app1/erum_manna/-/settings/integrations)
+출처: [이룸교회 교회소식 게시판](https://erum.cc/index.php?mid=board_UjKd88) (공개 주보)
 
-## Collaborate with your team
+1. **목록 수집** — `extract_posts.sh` 로 게시판 페이지 HTML 순회, "YYYY년 M월 DD일 교회소식" 형식 제목 추출
+2. **본문/이미지 수집** — `fetch_posts_and_images.sh` 로 각 게시글 상세 HTML + 첨부 이미지 다운로드
+3. **오타 정정** — `apply_corrections.sh` 로 제목 연도 오타(예: 2025↔2026) 정정
+4. **표 영역 크롭** — `crop_bible_region.ps1` 로 이미지 우측 하단(성경 일정 표) 자동 추출
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+### 재현 방법
 
-## Test and Deploy
+```bash
+cd document/scrape
 
-Use the built-in continuous integration in GitLab.
+# 1. 게시판 목록 HTML 을 html/list_pN.html 로 저장 (필요한 페이지 수만큼)
+for p in 1 2 3 4 5 6 7 8 9 10 11 12; do
+  curl -s "https://erum.cc/index.php?mid=board_UjKd88&page=$p" -o "html/list_p$p.html"
+done
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+# 2. 목록에서 게시글 번호 추출
+bash extract_posts.sh
 
-***
+# 3. 본문 HTML + 이미지 다운로드
+bash fetch_posts_and_images.sh
 
-# Editing this README
+# 4. 날짜 오타 정정
+bash apply_corrections.sh
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+# 5. 성경 일정 표 영역 크롭 (PowerShell)
+powershell.exe -ExecutionPolicy Bypass -File crop_bible_region.ps1
+```
 
-## Suggestions for a good README
+## 기획서 요약
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+- 대상: 이룸교회 성경통독 프로그램
+- 통독 주기: 매년 1월 1일 ~ 12월 31일 (365일)
+- 플랫폼: Flutter (Android / iOS / Web / macOS / Windows)
+- 주요 기능: 오늘의 말씀, 체크 기록, 캘린더 뷰, 진도율 통계, 매일 푸시 알림
+- 데이터: 완전 오프라인 (assets/schedule.json + 로컬 저장소)
 
-## Name
-Choose a self-explaining name for your project.
+자세한 내용은 `document/만나_성경읽기앱_기획서-1.md` 참조.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+## 라이선스
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+MIT License — `LICENSE` 파일 참조.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+수집된 주보 이미지(`document/scrape/images/`) 는 이룸교회의 공개 주보 자료이며,
+본 저장소는 교회 성도 대상 내부용 앱 개발을 목적으로 합니다.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+---
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+# Manna — Bible Reading App (English)
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+> A Flutter cross-platform app for the "Manna" Bible reading program at Erum Church.
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+**Manna** refers both to the bread from heaven given daily to the Israelites in the wilderness,
+and to the Korean verb *manna-da*, "to meet."
+This app supports a daily journey of meeting God through Scripture.
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+## Project Status
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+Planning and data-collection stage. Flutter implementation has not yet started.
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+| Stage | Status |
+|-------|--------|
+| Planning document | Done — `document/만나_성경읽기앱_기획서-1.md` |
+| Planning review | Done — issues identified (Psalm distribution, leap year, missing Mon/Tue) |
+| Bulletin image scrape | Done — 77 weeks (2024-11-03 – 2026-04-19) |
+| Bible-schedule table crop | Done — bottom-right auto-extracted |
+| OCR / JSON generation | Planned |
+| Flutter implementation | Planned |
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+## Repository Layout
+
+See Korean section above — paths are the same regardless of language.
+
+## Data Pipeline
+
+Source: [Erum Church bulletin board](https://erum.cc/index.php?mid=board_UjKd88) (public bulletins).
+
+1. **List scraping** — `extract_posts.sh` iterates board pages and extracts posts titled `YYYY년 M월 DD일 교회소식`.
+2. **Post + image fetch** — `fetch_posts_and_images.sh` downloads each post's HTML and attached images.
+3. **Typo correction** — `apply_corrections.sh` fixes year typos in post titles (e.g. 2025↔2026).
+4. **Table cropping** — `crop_bible_region.ps1` auto-crops the bottom-right region containing the weekly Bible reading table.
+
+See Korean section for reproducible commands.
 
 ## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+MIT License — see `LICENSE`.
+
+Bulletin images under `document/scrape/images/` are public materials from Erum Church.
+This repository is developed as an internal app for the church congregation.
