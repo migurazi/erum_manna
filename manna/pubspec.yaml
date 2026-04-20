@@ -35,6 +35,11 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
 
+  # 로컬 체크 기록 저장소. Hive 2.x — 기획서-3 §4-1 채택.
+  # hive_flutter / path_provider 는 objective_c build hook 이슈로 제외하고,
+  # 순수 hive 를 사용하며 저장소 루트 경로는 main() 에서 수동 지정.
+  hive: ^2.2.3
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

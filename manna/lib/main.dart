@@ -1,18 +1,72 @@
+import 'dart:io';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:hive/hive.dart';
 import 'screens/home_screen.dart';
+import 'services/progress_service.dart';
 import 'services/schedule_service.dart';
 
-void main() {
-  // ScheduleService 는 앱 수명 주기 동안 단 1회 생성되어야 함
-  // (C-1: build() 안 생성은 rebuild 때 마다 에셋 재파싱 위험).
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // Hive 저장소 루트 경로.
+  // hive_flutter + path_provider 조합은 Flutter 3.38 + 공백 포함 SDK 경로에서
+  // objective_c 빌드 훅 실패를 유발해 제외. 플랫폼별로 OS 표준 앱 데이터
+  // 경로를 직접 찾아 지정한다.
+  if (!kIsWeb) {
+    Hive.init(_resolveHiveRoot());
+  }
+  // Web 은 IndexedDB 사용 — Hive.init 경로 불필요.
+
   final scheduleService = ScheduleService();
-  runApp(MannaApp(scheduleService: scheduleService));
+  final progressService = ProgressService();
+  await progressService.load();
+
+  runApp(MannaApp(
+    scheduleService: scheduleService,
+    progressService: progressService,
+  ));
+}
+
+/// 플랫폼별 앱 데이터 저장소 경로.
+/// - Windows: %APPDATA%\manna
+/// - macOS/Linux: $HOME/.manna
+/// - Android/iOS: **path_provider 교체 필요 (TODO Phase 2)**.
+///   현재는 systemTemp 하위 고정 서브디렉토리 사용 — createTempSync 를 쓰면
+///   매 실행마다 새 디렉토리가 생겨 체크 기록이 전부 소실되므로 절대 사용 금지 (C-3).
+///   고정 경로라도 OS 가 temp 를 청소하면 소실되므로 임시 조치.
+String _resolveHiveRoot() {
+  if (Platform.isWindows) {
+    final appData = Platform.environment['APPDATA'];
+    if (appData != null && appData.isNotEmpty) {
+      final dir = Directory('$appData\\manna');
+      dir.createSync(recursive: true);
+      return dir.path;
+    }
+  }
+  if (Platform.isMacOS || Platform.isLinux) {
+    final home = Platform.environment['HOME'];
+    if (home != null && home.isNotEmpty) {
+      final dir = Directory('$home/.manna');
+      dir.createSync(recursive: true);
+      return dir.path;
+    }
+  }
+  // 고정 경로 fallback — createTempSync 금지 (매 실행마다 새 디렉토리 생성).
+  final dir = Directory('${Directory.systemTemp.path}/manna');
+  dir.createSync(recursive: true);
+  return dir.path;
 }
 
 class MannaApp extends StatelessWidget {
-  const MannaApp({super.key, required this.scheduleService});
+  const MannaApp({
+    super.key,
+    required this.scheduleService,
+    required this.progressService,
+  });
 
   final ScheduleService scheduleService;
+  final ProgressService progressService;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +76,10 @@ class MannaApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF8B6914)),
         useMaterial3: true,
       ),
-      home: HomeScreen(scheduleService: scheduleService),
+      home: HomeScreen(
+        scheduleService: scheduleService,
+        progressService: progressService,
+      ),
     );
   }
 }
