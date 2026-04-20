@@ -119,6 +119,23 @@ void main() {
     });
   });
 
+  group('HTML 엔티티 디코딩', () {
+    test('&#x27; 는 아포스트로피로 변환됨', () {
+      // 창세기 3:1 에 뱀의 따옴표 인용이 포함되어 있어 &#x27; 원본 포함.
+      final verses = svc.versesOf('창세기', 3);
+      final verse1 = verses[1]!;
+      expect(verse1.contains('&#x27;'), isFalse,
+          reason: '엔티티가 그대로 남아있으면 안 됨');
+      expect(verse1.contains('&#'), isFalse, reason: '모든 엔티티 디코딩');
+    });
+
+    test('인용 문구가 작은따옴표로 보임', () {
+      // 창 3:1 은 전형적으로 인용("하나님이 참으로...") 포함.
+      final v = svc.versesOf('창세기', 3)[1]!;
+      expect(v.contains("'"), isTrue, reason: '아포스트로피 존재');
+    });
+  });
+
   group('66권 무결성 (L-4)', () {
     test('모든 책 첫 장 1절 존재', () {
       const books = [

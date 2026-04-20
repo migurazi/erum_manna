@@ -75,13 +75,29 @@ class BibleTextService {
         final parsedVerses = <int, String>{};
         verses.forEach((vKey, text) {
           final vNum = int.tryParse(vKey.toString());
-          if (vNum != null && text is String) parsedVerses[vNum] = text;
+          if (vNum != null && text is String) {
+            parsedVerses[vNum] = _decodeEntities(text);
+          }
         });
         if (parsedVerses.isNotEmpty) parsedChapters[chNum] = parsedVerses;
       });
       if (parsedChapters.isNotEmpty) result[code.toString()] = parsedChapters;
     });
     return result;
+  }
+
+  /// m0ty/bible-io-json 의 kor-krv-1938.json 은 `'` 를 `&#x27;` 로 HTML 이스케이프.
+  /// 전체 본문에서 확인된 엔티티는 `&#x27;` 뿐이지만, 일반적인 5~6종은 방어적으로 처리.
+  static String _decodeEntities(String input) {
+    if (!input.contains('&')) return input;
+    return input
+        .replaceAll('&#x27;', "'")
+        .replaceAll('&#39;', "'")
+        .replaceAll('&quot;', '"')
+        .replaceAll('&#x22;', '"')
+        .replaceAll('&lt;', '<')
+        .replaceAll('&gt;', '>')
+        .replaceAll('&amp;', '&'); // 마지막: double-decoding 방지 (원본의 & 는 유지).
   }
 
   bool get isLoaded => _parsed != null;
