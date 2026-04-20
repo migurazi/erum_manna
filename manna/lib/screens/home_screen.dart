@@ -4,6 +4,7 @@ import '../services/progress_service.dart';
 import '../services/schedule_service.dart';
 import '../widgets/day_view.dart';
 import 'calendar_screen.dart';
+import 'stats_screen.dart';
 
 /// 홈 화면 — 오늘의 말씀 + reading 단위 체크.
 ///
@@ -65,12 +66,26 @@ class _HomeScreenState extends State<HomeScreen> {
     if (mounted) setState(() {});
   }
 
+  Future<void> _openStats() async {
+    await Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => StatsScreen(
+        scheduleService: widget.scheduleService,
+        progressService: widget.progressService,
+      ),
+    ));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('만나'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.bar_chart),
+            onPressed: _openStats,
+            tooltip: '통계',
+          ),
           IconButton(
             icon: const Icon(Icons.calendar_month),
             onPressed: _openCalendar,

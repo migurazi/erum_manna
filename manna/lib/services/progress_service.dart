@@ -100,6 +100,31 @@ class ProgressService {
     return readings.where((r) => isChecked(year, day, r)).length;
   }
 
+  /// 해당 연도의 모든 체크 엔트리 (통계 집계용).
+  /// prefix 매칭 + fromMap 후 **entry.year 재확인** 으로 안전성 강화 (M-3).
+  List<ProgressEntry> allEntriesForYear(int year) {
+    _requireOpen();
+    final yearStr = year.toString();
+    final result = <ProgressEntry>[];
+    for (final k in _box!.keys) {
+      if (k is! String) continue;
+      final underscoreIdx = k.indexOf('_');
+      if (underscoreIdx <= 0) continue;
+      if (k.substring(0, underscoreIdx) != yearStr) continue;
+      final raw = _box!.get(k);
+      if (raw == null) continue;
+      try {
+        final entry = ProgressEntry.fromMap(raw);
+        // 2차 검증 — 책 이름에 '_' 포함 등 엣지 대비.
+        if (entry.year != year) continue;
+        result.add(entry);
+      } catch (_) {
+        // 스키마 변경 내성.
+      }
+    }
+    return List.unmodifiable(result);
+  }
+
   /// 연도별 전체 초기화 (설정 "데이터 초기화" 에서 사용).
   /// prefix startsWith 매칭의 prefix overlap (year=2 vs 20) 취약성 회피를 위해
   /// 키 파싱 후 실제 year 필드를 비교 (M-2).
