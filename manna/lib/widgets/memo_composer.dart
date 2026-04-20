@@ -69,26 +69,33 @@ class _MemoComposerState extends State<MemoComposer> {
     final isEdit = widget.existing != null;
     return AlertDialog(
       title: Text(isEdit ? '메모 수정' : '메모 작성'),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            widget.referenceLabel,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-          const SizedBox(height: 12),
-          TextField(
-            controller: _ctrl,
-            maxLines: 6,
-            minLines: 3,
-            autofocus: true,
-            decoration: const InputDecoration(
-              hintText: '말씀을 읽고 느낀 점을 기록해 보세요.',
-              border: OutlineInputBorder(),
+      // 다이얼로그 폭·높이 충분히 확보 — 좁은 입력창 피로 해소.
+      // Material 기본 AlertDialog 가 좁으므로 SizedBox 로 강제.
+      content: SizedBox(
+        width: 560,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              widget.referenceLabel,
+              style: Theme.of(context).textTheme.bodySmall,
             ),
-          ),
-        ],
+            const SizedBox(height: 12),
+            TextField(
+              controller: _ctrl,
+              minLines: 10,
+              maxLines: 20,
+              autofocus: true,
+              decoration: const InputDecoration(
+                hintText: '말씀을 읽고 느낀 점을 기록해 보세요.',
+                border: OutlineInputBorder(),
+                alignLabelWithHint: true,
+              ),
+              textAlignVertical: TextAlignVertical.top,
+            ),
+          ],
+        ),
       ),
       actions: [
         if (isEdit)
