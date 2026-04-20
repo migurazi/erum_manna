@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/note.dart';
+import '../services/bible_text_service.dart';
 import '../services/note_service.dart';
 import '../services/progress_service.dart';
 import '../services/schedule_service.dart';
@@ -15,11 +16,13 @@ class NotesScreen extends StatefulWidget {
     required this.scheduleService,
     required this.progressService,
     required this.noteService,
+    required this.bibleTextService,
   });
 
   final ScheduleService scheduleService;
   final ProgressService progressService;
   final NoteService noteService;
+  final BibleTextService bibleTextService;
 
   @override
   State<NotesScreen> createState() => _NotesScreenState();
@@ -51,6 +54,7 @@ class _NotesScreenState extends State<NotesScreen> {
         scheduleService: widget.scheduleService,
         progressService: widget.progressService,
         noteService: widget.noteService,
+        bibleTextService: widget.bibleTextService,
       ),
     ));
     if (mounted) setState(_reload);

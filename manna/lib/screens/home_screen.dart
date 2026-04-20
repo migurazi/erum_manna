@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/schedule_day.dart';
+import '../services/bible_text_service.dart';
 import '../services/note_service.dart';
 import '../services/progress_service.dart';
 import '../services/schedule_service.dart';
@@ -14,11 +15,13 @@ class HomeScreen extends StatefulWidget {
     required this.scheduleService,
     required this.progressService,
     required this.noteService,
+    required this.bibleTextService,
   });
 
   final ScheduleService scheduleService;
   final ProgressService progressService;
   final NoteService noteService;
+  final BibleTextService bibleTextService;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -44,7 +47,11 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<ScheduleDay?> _resolveToday() async {
-    await widget.scheduleService.load();
+    // schedule + bible text 병렬 로드 — 본문 JSON 크기 5MB 라 초기 지연 가림.
+    await Future.wait([
+      widget.scheduleService.load(),
+      widget.bibleTextService.load(),
+    ]);
     return widget.scheduleService.forToday(DateTime.now());
   }
 
@@ -60,6 +67,7 @@ class _HomeScreenState extends State<HomeScreen> {
         scheduleService: widget.scheduleService,
         progressService: widget.progressService,
         noteService: widget.noteService,
+        bibleTextService: widget.bibleTextService,
       ),
     ));
     if (mounted) setState(() {});
@@ -80,6 +88,7 @@ class _HomeScreenState extends State<HomeScreen> {
         scheduleService: widget.scheduleService,
         progressService: widget.progressService,
         noteService: widget.noteService,
+        bibleTextService: widget.bibleTextService,
       ),
     ));
     if (mounted) setState(() {});
@@ -89,7 +98,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('만나'),
+        title: const Text('이룸교회 만나'),
         actions: [
           IconButton(
             icon: const Icon(Icons.sticky_note_2_outlined),
@@ -126,13 +135,19 @@ class _HomeScreenState extends State<HomeScreen> {
             return _LeapDayView(day: day);
           }
           return SingleChildScrollView(
-            child: DayView(
-              scheduleDay: day,
-              progressService: widget.progressService,
-              noteService: widget.noteService,
-              year: DateTime.now().year,
-              headerDate: DateTime.now(),
-              isFuture: false,
+            child: Column(
+              children: [
+                DayView(
+                  scheduleDay: day,
+                  progressService: widget.progressService,
+                  noteService: widget.noteService,
+                  bibleTextService: widget.bibleTextService,
+                  year: DateTime.now().year,
+                  headerDate: DateTime.now(),
+                  isFuture: false,
+                ),
+                const _CopyrightFooter(),
+              ],
             ),
           );
         },
@@ -185,10 +200,31 @@ class _ErrorView extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text('스케줄을 불러오는 중 문제가 발생했어요.'),
+          const Text('데이터를 불러오는 중 문제가 발생했어요.'),
+          const SizedBox(height: 4),
+          const Text(
+            '(스케줄 또는 성경 본문 에셋 로드 실패)',
+            style: TextStyle(color: Colors.black54, fontSize: 12),
+          ),
           const SizedBox(height: 16),
           FilledButton(onPressed: onRetry, child: const Text('다시 시도')),
         ],
+      ),
+    );
+  }
+}
+
+/// 저작권 표기 — 홈 하단에 단 한 번 노출 (M-3).
+class _CopyrightFooter extends StatelessWidget {
+  const _CopyrightFooter();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Padding(
+      padding: EdgeInsets.only(bottom: 24),
+      child: Text(
+        '본문: 개역한글판 1938 · 공개 도메인',
+        style: TextStyle(color: Colors.black45, fontSize: 11),
       ),
     );
   }

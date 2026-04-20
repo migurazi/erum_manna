@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
 import 'screens/home_screen.dart';
+import 'services/bible_text_service.dart';
 import 'services/note_service.dart';
 import 'services/progress_service.dart';
 import 'services/schedule_service.dart';
@@ -22,13 +23,16 @@ Future<void> main() async {
   final scheduleService = ScheduleService();
   final progressService = ProgressService();
   final noteService = NoteService();
-  // 의존성 없는 2개 서비스 병렬 초기화 (L-2) — 앱 시작 지연 단축.
+  final bibleTextService = BibleTextService();
+  // Hive box 두 개는 병렬 초기화, BibleTextService 는 rootBundle 이라 앱 첫
+  // 프레임 이후 lazy load 해도 무방 — 여기선 같이 받아 홈이 바로 사용하게.
   await Future.wait([progressService.load(), noteService.load()]);
 
   runApp(MannaApp(
     scheduleService: scheduleService,
     progressService: progressService,
     noteService: noteService,
+    bibleTextService: bibleTextService,
   ));
 }
 
@@ -68,16 +72,18 @@ class MannaApp extends StatelessWidget {
     required this.scheduleService,
     required this.progressService,
     required this.noteService,
+    required this.bibleTextService,
   });
 
   final ScheduleService scheduleService;
   final ProgressService progressService;
   final NoteService noteService;
+  final BibleTextService bibleTextService;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: '만나',
+      title: '이룸교회 만나',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF8B6914)),
         useMaterial3: true,
@@ -86,6 +92,7 @@ class MannaApp extends StatelessWidget {
         scheduleService: scheduleService,
         progressService: progressService,
         noteService: noteService,
+        bibleTextService: bibleTextService,
       ),
     );
   }

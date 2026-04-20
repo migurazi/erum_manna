@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/schedule_day.dart';
+import '../services/bible_text_service.dart';
 import '../services/note_service.dart';
 import '../services/progress_service.dart';
 import '../services/schedule_service.dart';
@@ -17,12 +18,14 @@ class DayDetailScreen extends StatefulWidget {
     required this.scheduleService,
     required this.progressService,
     required this.noteService,
+    required this.bibleTextService,
   });
 
   final DateTime date;
   final ScheduleService scheduleService;
   final ProgressService progressService;
   final NoteService noteService;
+  final BibleTextService bibleTextService;
 
   @override
   State<DayDetailScreen> createState() => _DayDetailScreenState();
@@ -39,7 +42,10 @@ class _DayDetailScreenState extends State<DayDetailScreen> {
   }
 
   Future<ScheduleDay?> _resolve(int dayNum) async {
-    await widget.scheduleService.load();
+    await Future.wait([
+      widget.scheduleService.load(),
+      widget.bibleTextService.load(),
+    ]);
     return widget.scheduleService.forDay(dayNum);
   }
 
@@ -72,6 +78,7 @@ class _DayDetailScreenState extends State<DayDetailScreen> {
               scheduleDay: schedule,
               progressService: widget.progressService,
               noteService: widget.noteService,
+              bibleTextService: widget.bibleTextService,
               year: widget.date.year,
               headerDate: widget.date,
               isFuture: _isFuture,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/schedule_day.dart';
+import '../services/bible_text_service.dart';
 import '../services/note_service.dart';
 import '../services/progress_service.dart';
 import '../services/schedule_service.dart';
@@ -19,12 +20,14 @@ class CalendarScreen extends StatefulWidget {
     required this.scheduleService,
     required this.progressService,
     required this.noteService,
+    required this.bibleTextService,
     DateTime? initialMonth,
   }) : _initialMonth = initialMonth;
 
   final ScheduleService scheduleService;
   final ProgressService progressService;
   final NoteService noteService;
+  final BibleTextService bibleTextService;
   final DateTime? _initialMonth;
 
   @override
@@ -101,6 +104,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
         scheduleService: widget.scheduleService,
         progressService: widget.progressService,
         noteService: widget.noteService,
+        bibleTextService: widget.bibleTextService,
       ),
     ));
     // 상세에서 돌아오면 상태 캐시 재계산 (체크 반영).

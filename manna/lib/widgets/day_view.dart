@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import '../models/note.dart';
 import '../models/reading.dart';
 import '../models/schedule_day.dart';
+import '../services/bible_text_service.dart';
 import '../services/note_service.dart';
 import '../services/progress_service.dart';
+import 'bible_text_view.dart';
 import 'memo_composer.dart';
 
 /// 특정 연·일차의 읽기 목록을 체크박스·메모와 함께 표시하는 재사용 위젯.
@@ -17,6 +19,7 @@ class DayView extends StatefulWidget {
     required this.scheduleDay,
     required this.progressService,
     required this.noteService,
+    required this.bibleTextService,
     required this.year,
     this.headerDate,
     this.isFuture = false,
@@ -25,6 +28,7 @@ class DayView extends StatefulWidget {
   final ScheduleDay scheduleDay;
   final ProgressService progressService;
   final NoteService noteService;
+  final BibleTextService bibleTextService;
   final int year;
   final DateTime? headerDate;
   final bool isFuture;
@@ -37,11 +41,19 @@ class _DayViewState extends State<DayView> {
   late Map<String, bool> _checked;
   late Map<int, List<Note>> _notesByReading;
 
+  /// readingIndex → 본문 펼쳐짐 여부. 초기값은 전부 펼침.
+  late Map<int, bool> _expanded;
+
   @override
   void initState() {
     super.initState();
     _reloadChecked();
     _reloadNotes();
+    // 본문은 기본 "접힘" — 긴 장(시 119 등) 스크롤 부담 회피 (C-2).
+    // 사용자는 각 reading 의 펼치기 토글로 본문을 열 수 있다.
+    _expanded = {
+      for (int i = 0; i < widget.scheduleDay.readings.length; i++) i: false,
+    };
   }
 
   @override
@@ -189,6 +201,11 @@ class _DayViewState extends State<DayView> {
               isChecked: _checked[_cacheKey(day.readings[i])] ?? false,
               onToggle: () => _toggle(day.readings[i]),
               notes: _notesByReading[i] ?? const [],
+              isExpanded: _expanded[i] ?? true,
+              onToggleExpand: () => setState(() {
+                _expanded[i] = !(_expanded[i] ?? true);
+              }),
+              bibleTextService: widget.bibleTextService,
               onAddMemo: () => _openMemoComposer(
                 readingIndex: i,
                 reading: day.readings[i],
@@ -212,6 +229,9 @@ class _ReadingRow extends StatelessWidget {
     required this.isChecked,
     required this.onToggle,
     required this.notes,
+    required this.isExpanded,
+    required this.onToggleExpand,
+    required this.bibleTextService,
     required this.onAddMemo,
     required this.onEditMemo,
   });
@@ -221,74 +241,106 @@ class _ReadingRow extends StatelessWidget {
   final bool isChecked;
   final VoidCallback onToggle;
   final List<Note> notes;
+  final bool isExpanded;
+  final VoidCallback onToggleExpand;
+  final BibleTextService bibleTextService;
   final VoidCallback onAddMemo;
   final void Function(Note note) onEditMemo;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: CheckboxListTile(
-                value: isChecked,
-                onChanged: (_) => onToggle(),
-                title: Text(reading.toDisplay()),
-                controlAffinity: ListTileControlAffinity.leading,
-                contentPadding: EdgeInsets.zero,
-                dense: true,
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: CheckboxListTile(
+                  value: isChecked,
+                  onChanged: (_) => onToggle(),
+                  title: Text(reading.toDisplay()),
+                  controlAffinity: ListTileControlAffinity.leading,
+                  contentPadding: EdgeInsets.zero,
+                  dense: true,
+                ),
+              ),
+              IconButton(
+                icon: Icon(
+                  isExpanded ? Icons.unfold_less : Icons.unfold_more,
+                  size: 20,
+                  color: Colors.black45,
+                ),
+                tooltip: isExpanded ? '본문 접기' : '본문 펼치기',
+                onPressed: onToggleExpand,
+              ),
+              IconButton(
+                icon: Icon(
+                  notes.isEmpty ? Icons.note_add_outlined : Icons.sticky_note_2,
+                  size: 20,
+                ),
+                color: notes.isEmpty ? Colors.black45 : Colors.amber.shade700,
+                tooltip: notes.isEmpty ? '메모 추가' : '메모 ${notes.length}개',
+                onPressed: onAddMemo,
+              ),
+            ],
+          ),
+          if (isExpanded)
+            Padding(
+              padding: const EdgeInsets.only(left: 16, top: 4),
+              child: BibleTextView(
+                reading: reading,
+                bibleTextService: bibleTextService,
               ),
             ),
-            IconButton(
-              icon: Icon(
-                notes.isEmpty ? Icons.note_add_outlined : Icons.sticky_note_2,
-                size: 20,
-              ),
-              color: notes.isEmpty ? Colors.black45 : Colors.amber.shade700,
-              tooltip: notes.isEmpty ? '메모 추가' : '메모 ${notes.length}개',
-              onPressed: onAddMemo,
-            ),
-          ],
-        ),
-        if (notes.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.only(left: 48, bottom: 8),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: notes
-                  .map((n) => InkWell(
-                        onTap: () => onEditMemo(n),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 4),
-                          child: Row(
-                            children: [
-                              const Icon(Icons.subdirectory_arrow_right,
-                                  size: 14, color: Colors.black54),
-                              const SizedBox(width: 6),
-                              Expanded(
-                                child: Text(
-                                  n.body,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                    color: Colors.black87,
-                                    fontSize: 13,
+          if (notes.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(left: 16, top: 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: notes
+                    .map((n) => InkWell(
+                          onTap: () => onEditMemo(n),
+                          child: Container(
+                            margin: const EdgeInsets.symmetric(vertical: 4),
+                            padding: const EdgeInsets.all(10),
+                            decoration: BoxDecoration(
+                              color: Colors.amber.shade50,
+                              borderRadius: BorderRadius.circular(6),
+                              border: Border.all(color: Colors.amber.shade200),
+                            ),
+                            child: Row(
+                              children: [
+                                const Icon(Icons.sticky_note_2,
+                                    size: 14, color: Colors.amber),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(
+                                    n.body,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      color: Colors.black87,
+                                      fontSize: 13,
+                                    ),
                                   ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
-                      ))
-                  .toList(growable: false),
+                        ))
+                    .toList(growable: false),
+              ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }
+
+// 저작권 표기는 홈 화면 하단·설정 화면으로 이동 예정 (M-3).
+// DayView 마다 반복 표시는 피로감 유발.
 
 class _FutureBadge extends StatelessWidget {
   const _FutureBadge();
