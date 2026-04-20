@@ -1,46 +1,36 @@
 import 'package:flutter/material.dart';
+import '../app.dart';
 import '../models/note.dart';
-import '../services/bible_text_service.dart';
 import '../services/note_service.dart';
-import '../services/progress_service.dart';
-import '../services/schedule_service.dart';
 import 'day_detail_screen.dart';
 
 /// 메모 모아보기 — 기획서-3 §3-4.
-///
-/// 현재 연도의 모든 메모를 최신순 타임라인으로 렌더링.
-/// 각 메모 탭 → 해당 날짜 상세 화면으로 이동 (DayDetailScreen).
 class NotesScreen extends StatefulWidget {
-  const NotesScreen({
-    super.key,
-    required this.scheduleService,
-    required this.progressService,
-    required this.noteService,
-    required this.bibleTextService,
-  });
-
-  final ScheduleService scheduleService;
-  final ProgressService progressService;
-  final NoteService noteService;
-  final BibleTextService bibleTextService;
+  const NotesScreen({super.key});
 
   @override
   State<NotesScreen> createState() => _NotesScreenState();
 }
 
 class _NotesScreenState extends State<NotesScreen> {
-  late List<Note> _notes;
+  NoteService? _subscribed;
+  List<Note> _notes = const [];
 
   @override
-  void initState() {
-    super.initState();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final svc = MannaServices.of(context).noteService;
+    if (_subscribed != svc) {
+      _subscribed?.removeListener(_onNotesChanged);
+      svc.addListener(_onNotesChanged);
+      _subscribed = svc;
+    }
     _reload();
-    widget.noteService.addListener(_onNotesChanged);
   }
 
   @override
   void dispose() {
-    widget.noteService.removeListener(_onNotesChanged);
+    _subscribed?.removeListener(_onNotesChanged);
     super.dispose();
   }
 
@@ -49,32 +39,20 @@ class _NotesScreenState extends State<NotesScreen> {
     setState(_reload);
   }
 
-  /// TODO: 연도 드롭다운 또는 좌우 화살표로 이전 연도 탐색 기능 추가.
-  /// 현재는 올해 메모만 노출 — 연도 전환 시점(1/1) 에 이전 연도 메모 접근 불가.
+  /// TODO: 연도 드롭다운·좌우 화살표로 이전 연도 탐색 추가.
   void _reload() {
     final year = DateTime.now().year;
-    _notes = widget.noteService.listByYear(year);
+    _notes = _subscribed?.listByYear(year) ?? const [];
   }
 
   Future<void> _openDay(Note n) async {
-    // day → 해당 연도 날짜로 역계산.
-    // day 번호는 1~366, year+day 로 DateTime 복원 (day 366 은 윤년 12/31).
     final date = _dayToDate(n.year, n.day);
     await Navigator.of(context).push(MaterialPageRoute(
-      builder: (_) => DayDetailScreen(
-        date: date,
-        scheduleService: widget.scheduleService,
-        progressService: widget.progressService,
-        noteService: widget.noteService,
-        bibleTextService: widget.bibleTextService,
-      ),
+      builder: (_) => DayDetailScreen(date: date),
     ));
-    if (mounted) setState(_reload);
   }
 
-  /// day_of_year → DateTime.
-  /// `DateTime(year, 1, day)` overflow 로 평년에서 day=366 이 다음 해 1/1 로
-  /// 밀리는 문제(M-1) 회피 — `add(Duration(days: ...))` 기반 계산.
+  /// day_of_year → DateTime. overflow 자동 처리로 366 이 다음 해로 밀리지 않게 add 기반.
   DateTime _dayToDate(int year, int day) {
     return DateTime(year, 1, 1).add(Duration(days: day - 1));
   }
@@ -139,11 +117,7 @@ class _NoteTile extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 6),
-            Text(
-              note.body,
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
-            ),
+            Text(note.body, maxLines: 3, overflow: TextOverflow.ellipsis),
           ],
         ),
       ),

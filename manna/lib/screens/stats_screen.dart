@@ -1,42 +1,35 @@
 import 'dart:math' as math;
 import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter/material.dart';
+import '../app.dart';
 import '../models/book_meta.dart';
-import '../services/progress_service.dart';
-import '../services/schedule_service.dart';
 import '../services/stats_service.dart';
 
-/// 통계 화면 — 기획서-3 §3-3.
-///
-/// StatsService.computeAll() 으로 **1회만** 통계 계산 후 스냅샷 기반 렌더링 (C-1).
+/// 통계 화면 — 기획서-3 §3-3. StatsSnapshot 1회 계산.
 class StatsScreen extends StatefulWidget {
-  const StatsScreen({
-    super.key,
-    required this.scheduleService,
-    required this.progressService,
-  });
-
-  final ScheduleService scheduleService;
-  final ProgressService progressService;
+  const StatsScreen({super.key});
 
   @override
   State<StatsScreen> createState() => _StatsScreenState();
 }
 
 class _StatsScreenState extends State<StatsScreen> {
-  late final Future<void> _loadFuture;
+  Future<void>? _loadFuture;
 
   @override
-  void initState() {
-    super.initState();
-    // 이미 로드된 경우 동기 fast-path (M-4).
-    _loadFuture = widget.scheduleService.isLoaded
-        ? SynchronousFuture<void>(null)
-        : widget.scheduleService.load();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_loadFuture == null) {
+      final schedule = MannaServices.of(context).scheduleService;
+      _loadFuture = schedule.isLoaded
+          ? SynchronousFuture<void>(null)
+          : schedule.load();
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final services = MannaServices.of(context);
     return Scaffold(
       appBar: AppBar(title: const Text('통계')),
       body: FutureBuilder<void>(
@@ -47,10 +40,9 @@ class _StatsScreenState extends State<StatsScreen> {
           }
           final now = DateTime.now();
           final stats = StatsService(
-            scheduleService: widget.scheduleService,
-            progressService: widget.progressService,
+            scheduleService: services.scheduleService,
+            progressService: services.progressService,
           );
-          // 1회만 계산 (C-1).
           final snap = stats.computeAll(now.year, now);
           return _StatsBody(snap: snap, now: now);
         },
@@ -133,8 +125,6 @@ class _YearlyProgress extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final percent = (progress * 100).toStringAsFixed(1);
-    // value=0 일 때 진행 호가 전혀 안 보여 위젯이 고장 난 것처럼 보이는 문제
-    // 회피 — 최소 0.005 을 부여 (L-5).
     final visibleValue = math.max(progress, 0.005);
     return Row(
       children: [
@@ -151,10 +141,7 @@ class _YearlyProgress extends StatelessWidget {
                   backgroundColor: Colors.black12,
                 ),
               ),
-              Text(
-                '$percent%',
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
+              Text('$percent%', style: Theme.of(context).textTheme.titleMedium),
             ],
           ),
         ),
@@ -168,7 +155,6 @@ class _YearlyProgress extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
               const SizedBox(height: 4),
-              // M-1: 1189 리터럴 대신 BookMeta 참조.
               Text(
                 '$chaptersRead / ${BookMeta.totalBibleChapters}장',
                 style: Theme.of(context).textTheme.titleLarge,

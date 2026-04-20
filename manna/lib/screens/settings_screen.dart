@@ -1,22 +1,10 @@
 import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter/material.dart';
-import '../services/note_service.dart';
-import '../services/progress_service.dart';
+import '../app.dart';
 
-/// 설정 화면 — 기획서-3 §3-7.
-///
-/// MVP 범위: **데이터 초기화 + 앱 정보 + 저작권**.
-/// 확장 예정 (Phase 2): 알림 시간 / 폰트 크기 / 다크모드 / 번역 선택 / Cascade 리셋.
-/// 섹션 구조를 미리 만들어 두어 향후 추가가 간단하도록.
+/// 설정 화면 — 기획서-3 §3-7. MVP: 데이터 초기화 + 앱 정보.
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({
-    super.key,
-    required this.progressService,
-    required this.noteService,
-  });
-
-  final ProgressService progressService;
-  final NoteService noteService;
+  const SettingsScreen({super.key});
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -26,17 +14,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
   final int _currentYear = DateTime.now().year;
 
   int get _progressCountThisYear =>
-      widget.progressService.allEntriesForYear(_currentYear).length;
+      MannaServices.of(context)
+          .progressService
+          .allEntriesForYear(_currentYear)
+          .length;
 
   int get _noteCountThisYear =>
-      widget.noteService.listByYear(_currentYear).length;
+      MannaServices.of(context).noteService.listByYear(_currentYear).length;
 
-  /// 올해 데이터 초기화 (체크 + 메모).
-  ///
-  /// **원자성 주의 (C-1)**: Hive 는 box 간 트랜잭션을 지원하지 않으므로
-  /// 체크·메모 두 호출 중 하나만 성공할 수 있음. 실패 케이스는 catch 하여
-  /// 사용자에게 "일부만 삭제됨" 을 고지.
   Future<void> _resetCurrentYear() async {
+    final services = MannaServices.of(context);
     final progress = _progressCountThisYear;
     final notes = _noteCountThisYear;
     if (progress == 0 && notes == 0) {
@@ -51,9 +38,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
     bool progressCleared = false;
     try {
-      await widget.progressService.clearYear(_currentYear);
+      await services.progressService.clearYear(_currentYear);
       progressCleared = true;
-      await widget.noteService.clearYear(_currentYear);
+      await services.noteService.clearYear(_currentYear);
       if (!mounted) return;
       setState(() {});
       _showSnack(
@@ -72,7 +59,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Future<bool> _confirmDialog({required String title, required String body}) async {
-    // M-4: dialogContext 매개변수를 명시적으로 받아 캡처 관용구 준수.
     final result = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -94,7 +80,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return result ?? false;
   }
 
-  /// 알림 스낵바. duration 기본 2초, 파괴적 작업 완료 안내 등에는 4초 (M-4).
   void _showSnack(String msg, {Duration duration = const Duration(seconds: 2)}) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(msg), duration: duration),
@@ -117,8 +102,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             onTap: _resetCurrentYear,
           ),
 
-          // 향후 추가 예정 섹션은 디버그 빌드에서만 노출 (M-3).
-          // 배포 빌드에선 실사용자 혼란 방지를 위해 숨김.
+          // 디버그 빌드 전용 향후 기능 플레이스홀더.
           if (!kReleaseMode) ...[
             const _SectionHeader('향후 추가 예정 (개발용)'),
             const _DisabledTile(
@@ -198,7 +182,6 @@ class _DisabledTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // M-3: 하드코딩 Colors.black* 대신 theme 색상 사용 — 다크모드 대응.
     final disabled = Theme.of(context).disabledColor;
     return ListTile(
       leading: Icon(icon, color: disabled),

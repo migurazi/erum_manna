@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../app.dart';
 import '../models/schedule_day.dart';
-import '../services/bible_text_service.dart';
-import '../services/note_service.dart';
-import '../services/progress_service.dart';
-import '../services/schedule_service.dart';
 import '../widgets/day_view.dart';
 import 'calendar_screen.dart';
 import 'notes_screen.dart';
@@ -12,92 +9,54 @@ import 'settings_screen.dart';
 import 'stats_screen.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({
-    super.key,
-    required this.scheduleService,
-    required this.progressService,
-    required this.noteService,
-    required this.bibleTextService,
-  });
-
-  final ScheduleService scheduleService;
-  final ProgressService progressService;
-  final NoteService noteService;
-  final BibleTextService bibleTextService;
+  const HomeScreen({super.key});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  late Future<ScheduleDay?> _todayFuture;
+  Future<ScheduleDay?>? _todayFuture;
 
   @override
-  void initState() {
-    super.initState();
-    _todayFuture = _resolveToday();
-  }
-
-  @override
-  void didUpdateWidget(covariant HomeScreen oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.scheduleService != widget.scheduleService ||
-        oldWidget.progressService != widget.progressService ||
-        oldWidget.noteService != widget.noteService) {
-      _todayFuture = _resolveToday();
-    }
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // InheritedWidget 조회는 initState 금지 → 여기서 Future 최초 1회 생성.
+    _todayFuture ??= _resolveToday();
   }
 
   Future<ScheduleDay?> _resolveToday() async {
-    // schedule + bible text 병렬 로드 — 본문 JSON 크기 5MB 라 초기 지연 가림.
+    final services = MannaServices.of(context);
     await Future.wait([
-      widget.scheduleService.load(),
-      widget.bibleTextService.load(),
+      services.scheduleService.load(),
+      services.bibleTextService.load(),
     ]);
-    return widget.scheduleService.forToday(DateTime.now());
+    return services.scheduleService.forToday(DateTime.now());
   }
 
   void _retry() {
-    setState(() {
-      _todayFuture = _resolveToday();
-    });
+    setState(() => _todayFuture = _resolveToday());
   }
 
-  // 화면 전환 복귀 시 수동 setState 불필요 — ChangeNotifier 가 자동 반영.
-  Future<void> _openCalendar() => Navigator.of(context).push(MaterialPageRoute(
-        builder: (_) => CalendarScreen(
-          scheduleService: widget.scheduleService,
-          progressService: widget.progressService,
-          noteService: widget.noteService,
-          bibleTextService: widget.bibleTextService,
-        ),
-      ));
+  Future<void> _openCalendar() => Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => const CalendarScreen()),
+      );
 
-  Future<void> _openStats() => Navigator.of(context).push(MaterialPageRoute(
-        builder: (_) => StatsScreen(
-          scheduleService: widget.scheduleService,
-          progressService: widget.progressService,
-        ),
-      ));
+  Future<void> _openStats() => Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => const StatsScreen()),
+      );
 
-  Future<void> _openNotes() => Navigator.of(context).push(MaterialPageRoute(
-        builder: (_) => NotesScreen(
-          scheduleService: widget.scheduleService,
-          progressService: widget.progressService,
-          noteService: widget.noteService,
-          bibleTextService: widget.bibleTextService,
-        ),
-      ));
+  Future<void> _openNotes() => Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => const NotesScreen()),
+      );
 
-  Future<void> _openSettings() => Navigator.of(context).push(MaterialPageRoute(
-        builder: (_) => SettingsScreen(
-          progressService: widget.progressService,
-          noteService: widget.noteService,
-        ),
-      ));
+  Future<void> _openSettings() => Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => const SettingsScreen()),
+      );
 
   @override
   Widget build(BuildContext context) {
+    final services = MannaServices.of(context);
     return Scaffold(
       appBar: AppBar(
         title: const Text('이룸교회 만나'),
@@ -141,17 +100,14 @@ class _HomeScreenState extends State<HomeScreen> {
           if (day.leapOnly) {
             return _LeapDayView(day: day);
           }
-          // 본문 아래 "함께 묵상" 리소스 섹션 (홈 전용).
-          // 저작권 표기는 설정 화면의 앱 정보 섹션으로 중앙화.
-          // 서비스 ChangeNotifier 덕분에 설정 초기화·외부 수정은 자동 반영.
           return SingleChildScrollView(
             child: Column(
               children: [
                 DayView(
                   scheduleDay: day,
-                  progressService: widget.progressService,
-                  noteService: widget.noteService,
-                  bibleTextService: widget.bibleTextService,
+                  progressService: services.progressService,
+                  noteService: services.noteService,
+                  bibleTextService: services.bibleTextService,
                   year: DateTime.now().year,
                   headerDate: DateTime.now(),
                   isFuture: false,
@@ -224,10 +180,7 @@ class _ErrorView extends StatelessWidget {
   }
 }
 
-// 저작권 표기는 SettingsScreen.앱 정보 섹션으로 이동.
-
-/// 오늘 본문 아래 "함께 묵상" 리소스 — 홈 전용 (DayDetail 에는 노출하지 않음).
-/// 통독 후 자연스럽게 묵상 콘텐츠로 이어지는 흐름.
+/// 오늘 본문 아래 "함께 묵상" 리소스 — 홈 전용.
 class _MeditationResources extends StatelessWidget {
   const _MeditationResources();
 

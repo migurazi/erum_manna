@@ -1,52 +1,39 @@
 import 'package:flutter/material.dart';
+import '../app.dart';
 import '../models/schedule_day.dart';
-import '../services/bible_text_service.dart';
-import '../services/note_service.dart';
-import '../services/progress_service.dart';
 import '../services/schedule_service.dart';
 import '../widgets/day_view.dart';
 
-/// 임의 날짜의 상세 화면 (캘린더에서 셀 탭 시 진입).
+/// 임의 날짜 상세 — 캘린더에서 셀 탭 진입.
 ///
-/// **중요 제약**: schedule.json 은 **연도 무관 day 인덱스**를 사용.
-/// 즉 2025-04-19 day 109 와 2026-04-19 day 109 의 읽기 본문은 **동일**.
-/// 해(year) 는 체크 기록·메모 를 연도별 격리하는 용도로만 쓰임.
+/// **중요**: schedule.json 은 연도 무관 day 인덱스 — 2025-04-19 와 2026-04-19 본문 동일.
+/// year 는 ProgressEntry·Note 의 격리 키로만 사용.
 class DayDetailScreen extends StatefulWidget {
-  const DayDetailScreen({
-    super.key,
-    required this.date,
-    required this.scheduleService,
-    required this.progressService,
-    required this.noteService,
-    required this.bibleTextService,
-  });
+  const DayDetailScreen({super.key, required this.date});
 
   final DateTime date;
-  final ScheduleService scheduleService;
-  final ProgressService progressService;
-  final NoteService noteService;
-  final BibleTextService bibleTextService;
 
   @override
   State<DayDetailScreen> createState() => _DayDetailScreenState();
 }
 
 class _DayDetailScreenState extends State<DayDetailScreen> {
-  late final Future<ScheduleDay?> _scheduleFuture;
+  Future<ScheduleDay?>? _scheduleFuture;
 
   @override
-  void initState() {
-    super.initState();
-    final dayNum = ScheduleService.dayOfYearFor(widget.date);
-    _scheduleFuture = _resolve(dayNum);
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _scheduleFuture ??= _resolve();
   }
 
-  Future<ScheduleDay?> _resolve(int dayNum) async {
+  Future<ScheduleDay?> _resolve() async {
+    final services = MannaServices.of(context);
+    final dayNum = ScheduleService.dayOfYearFor(widget.date);
     await Future.wait([
-      widget.scheduleService.load(),
-      widget.bibleTextService.load(),
+      services.scheduleService.load(),
+      services.bibleTextService.load(),
     ]);
-    return widget.scheduleService.forDay(dayNum);
+    return services.scheduleService.forDay(dayNum);
   }
 
   bool get _isFuture {
@@ -58,6 +45,7 @@ class _DayDetailScreenState extends State<DayDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final services = MannaServices.of(context);
     final title =
         '${widget.date.year}년 ${widget.date.month}월 ${widget.date.day}일';
 
@@ -76,9 +64,9 @@ class _DayDetailScreenState extends State<DayDetailScreen> {
           return SingleChildScrollView(
             child: DayView(
               scheduleDay: schedule,
-              progressService: widget.progressService,
-              noteService: widget.noteService,
-              bibleTextService: widget.bibleTextService,
+              progressService: services.progressService,
+              noteService: services.noteService,
+              bibleTextService: services.bibleTextService,
               year: widget.date.year,
               headerDate: widget.date,
               isFuture: _isFuture,
