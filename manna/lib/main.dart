@@ -7,6 +7,8 @@ import 'services/bible_text_service.dart';
 import 'services/note_service.dart';
 import 'services/progress_service.dart';
 import 'services/schedule_service.dart';
+import 'theme/app_theme.dart';
+import 'widgets/app_background.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -84,9 +86,10 @@ class MannaApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: '이룸교회 만나',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF8B6914)),
-        useMaterial3: true,
+      theme: AppTheme.light(),
+      // 모든 라우트 공통 배경 — 크림 그라데이션 + 은은한 점 텍스처.
+      builder: (context, child) => AppBackground(
+        child: child ?? const SizedBox.shrink(),
       ),
       home: HomeScreen(
         scheduleService: scheduleService,
