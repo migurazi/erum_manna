@@ -40,6 +40,9 @@ dependencies:
   # 순수 hive 를 사용하며 저장소 루트 경로는 main() 에서 수동 지정.
   hive: ^2.2.3
 
+  # 외부 링크 열기 — 설정 화면의 유튜브·카페 리소스.
+  url_launcher: ^6.3.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
