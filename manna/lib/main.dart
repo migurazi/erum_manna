@@ -86,6 +86,9 @@ class MannaApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: '이룸교회 만나',
+      // 디버그 빌드의 빨간 DEBUG 리본 제거 — AppBar 4번째 아이콘 가림.
+      // 개발 중에도 깔끔한 UI 확인 가능. 릴리스 빌드에는 영향 없음.
+      debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       // 모든 라우트 공통 배경 — 크림 그라데이션 + 은은한 점 텍스처.
       builder: (context, child) => AppBackground(

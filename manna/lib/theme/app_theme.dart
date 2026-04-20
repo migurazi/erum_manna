@@ -21,8 +21,8 @@ class AppColors {
   static const Color bonusDay = Color(0xFFD4B98C); // Cascade 보너스
   static const Color preview = Color(0xFFB0B0B0); // 미리 읽음
 
-  /// 배경 텍스처용 — 매우 낮은 opacity 의 골드.
-  static Color get textureDot => primary.withAlpha(14); // ~5.5%
+  /// 배경 텍스처용 — 골드 톤, 너무 투명하면 안 보여 12% 내외로.
+  static Color get textureDot => primary.withAlpha(30); // ~12%
 }
 
 class AppTheme {

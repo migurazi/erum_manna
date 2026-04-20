@@ -22,16 +22,16 @@ class AppBackground extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: const BoxDecoration(
-        // 상단 살짝 밝은 크림, 하단 살짝 다크 아이보리 — 세로 그라데이션.
+        // 상단 밝은 크림 → 하단 이보리 — 이전보다 대비 강화.
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            Color(0xFFFDF9F0),
+            Color(0xFFFEFCF5),
             AppColors.background,
-            Color(0xFFF5EFE0),
+            Color(0xFFEEE4CC),
           ],
-          stops: [0.0, 0.4, 1.0],
+          stops: [0.0, 0.35, 1.0],
         ),
       ),
       child: CustomPaint(
@@ -51,12 +51,13 @@ class _PaperTexturePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final rnd = math.Random(42); // 고정 시드
     final paint = Paint()..color = AppColors.textureDot;
-    // 면적당 약 0.3 point/100px². 화면에 따라 비례.
-    final count = (size.width * size.height / 4000).clamp(40, 600).toInt();
+    // 점 밀도 상향 (이전 /4000 → /2000) 및 최대 개수 증가.
+    final count = (size.width * size.height / 2000).clamp(80, 1200).toInt();
     for (int i = 0; i < count; i++) {
       final x = rnd.nextDouble() * size.width;
       final y = rnd.nextDouble() * size.height;
-      final r = 0.5 + rnd.nextDouble() * 1.0; // 0.5~1.5px
+      // 점 크기 0.8~2.2px — 이전보다 약간 굵게.
+      final r = 0.8 + rnd.nextDouble() * 1.4;
       canvas.drawCircle(Offset(x, y), r, paint);
     }
   }
