@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
 import 'screens/home_screen.dart';
+import 'services/note_service.dart';
 import 'services/progress_service.dart';
 import 'services/schedule_service.dart';
 
@@ -20,11 +21,14 @@ Future<void> main() async {
 
   final scheduleService = ScheduleService();
   final progressService = ProgressService();
-  await progressService.load();
+  final noteService = NoteService();
+  // 의존성 없는 2개 서비스 병렬 초기화 (L-2) — 앱 시작 지연 단축.
+  await Future.wait([progressService.load(), noteService.load()]);
 
   runApp(MannaApp(
     scheduleService: scheduleService,
     progressService: progressService,
+    noteService: noteService,
   ));
 }
 
@@ -63,10 +67,12 @@ class MannaApp extends StatelessWidget {
     super.key,
     required this.scheduleService,
     required this.progressService,
+    required this.noteService,
   });
 
   final ScheduleService scheduleService;
   final ProgressService progressService;
+  final NoteService noteService;
 
   @override
   Widget build(BuildContext context) {
@@ -79,6 +85,7 @@ class MannaApp extends StatelessWidget {
       home: HomeScreen(
         scheduleService: scheduleService,
         progressService: progressService,
+        noteService: noteService,
       ),
     );
   }

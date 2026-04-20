@@ -1,26 +1,24 @@
 import 'package:flutter/material.dart';
 import '../models/schedule_day.dart';
+import '../services/note_service.dart';
 import '../services/progress_service.dart';
 import '../services/schedule_service.dart';
 import '../widgets/day_view.dart';
 import 'calendar_screen.dart';
+import 'notes_screen.dart';
 import 'stats_screen.dart';
 
-/// 홈 화면 — 오늘의 말씀 + reading 단위 체크.
-///
-/// MVP: 성경 본문 자체는 아직 탑재 전 (개역개정 저작권 허가 대기).
-/// 우선 **읽을 범위 표시 + 체크 기능** 만 제공.
-///
-/// UI 본체는 [DayView] 위젯으로 추출되어 [DayDetailScreen] 과 공용.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
     super.key,
     required this.scheduleService,
     required this.progressService,
+    required this.noteService,
   });
 
   final ScheduleService scheduleService;
   final ProgressService progressService;
+  final NoteService noteService;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -39,7 +37,8 @@ class _HomeScreenState extends State<HomeScreen> {
   void didUpdateWidget(covariant HomeScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.scheduleService != widget.scheduleService ||
-        oldWidget.progressService != widget.progressService) {
+        oldWidget.progressService != widget.progressService ||
+        oldWidget.noteService != widget.noteService) {
       _todayFuture = _resolveToday();
     }
   }
@@ -60,9 +59,9 @@ class _HomeScreenState extends State<HomeScreen> {
       builder: (_) => CalendarScreen(
         scheduleService: widget.scheduleService,
         progressService: widget.progressService,
+        noteService: widget.noteService,
       ),
     ));
-    // 캘린더에서 돌아오면 홈 상태 갱신 (체크 반영).
     if (mounted) setState(() {});
   }
 
@@ -75,12 +74,28 @@ class _HomeScreenState extends State<HomeScreen> {
     ));
   }
 
+  Future<void> _openNotes() async {
+    await Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => NotesScreen(
+        scheduleService: widget.scheduleService,
+        progressService: widget.progressService,
+        noteService: widget.noteService,
+      ),
+    ));
+    if (mounted) setState(() {});
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('만나'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.sticky_note_2_outlined),
+            onPressed: _openNotes,
+            tooltip: '메모',
+          ),
           IconButton(
             icon: const Icon(Icons.bar_chart),
             onPressed: _openStats,
@@ -114,6 +129,7 @@ class _HomeScreenState extends State<HomeScreen> {
             child: DayView(
               scheduleDay: day,
               progressService: widget.progressService,
+              noteService: widget.noteService,
               year: DateTime.now().year,
               headerDate: DateTime.now(),
               isFuture: false,
@@ -125,7 +141,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
-/// 윤년 12/31 전용 감사 묵상일 화면 (MVP 간단 버전).
 class _LeapDayView extends StatelessWidget {
   const _LeapDayView({required this.day});
 

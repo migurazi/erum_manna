@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/schedule_day.dart';
+import '../services/note_service.dart';
 import '../services/progress_service.dart';
 import '../services/schedule_service.dart';
 import 'day_detail_screen.dart';
@@ -17,11 +18,13 @@ class CalendarScreen extends StatefulWidget {
     super.key,
     required this.scheduleService,
     required this.progressService,
+    required this.noteService,
     DateTime? initialMonth,
   }) : _initialMonth = initialMonth;
 
   final ScheduleService scheduleService;
   final ProgressService progressService;
+  final NoteService noteService;
   final DateTime? _initialMonth;
 
   @override
@@ -97,6 +100,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
         date: date,
         scheduleService: widget.scheduleService,
         progressService: widget.progressService,
+        noteService: widget.noteService,
       ),
     ));
     // 상세에서 돌아오면 상태 캐시 재계산 (체크 반영).

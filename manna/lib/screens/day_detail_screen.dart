@@ -1,33 +1,34 @@
 import 'package:flutter/material.dart';
 import '../models/schedule_day.dart';
+import '../services/note_service.dart';
 import '../services/progress_service.dart';
 import '../services/schedule_service.dart';
 import '../widgets/day_view.dart';
 
 /// 임의 날짜의 상세 화면 (캘린더에서 셀 탭 시 진입).
 ///
-/// **중요 제약 (C-2)**: schedule.json 은 **연도 무관 day 인덱스**를 사용.
+/// **중요 제약**: schedule.json 은 **연도 무관 day 인덱스**를 사용.
 /// 즉 2025-04-19 day 109 와 2026-04-19 day 109 의 읽기 본문은 **동일**.
-/// 해(year) 는 ProgressEntry 체크 기록을 연도별 격리하는 용도로만 쓰임.
-/// 만약 연도에 따라 본문이 달라지는 기획이 들어오면 이 가정 재검토 필요.
+/// 해(year) 는 체크 기록·메모 를 연도별 격리하는 용도로만 쓰임.
 class DayDetailScreen extends StatefulWidget {
   const DayDetailScreen({
     super.key,
     required this.date,
     required this.scheduleService,
     required this.progressService,
+    required this.noteService,
   });
 
   final DateTime date;
   final ScheduleService scheduleService;
   final ProgressService progressService;
+  final NoteService noteService;
 
   @override
   State<DayDetailScreen> createState() => _DayDetailScreenState();
 }
 
 class _DayDetailScreenState extends State<DayDetailScreen> {
-  /// rebuild 시 Future 재생성 방지 (M-1).
   late final Future<ScheduleDay?> _scheduleFuture;
 
   @override
@@ -51,8 +52,8 @@ class _DayDetailScreenState extends State<DayDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // L-5: 연도 포함 — 다른 연도 탐색 시 구분 용이.
-    final title = '${widget.date.year}년 ${widget.date.month}월 ${widget.date.day}일';
+    final title =
+        '${widget.date.year}년 ${widget.date.month}월 ${widget.date.day}일';
 
     return Scaffold(
       appBar: AppBar(title: Text(title)),
@@ -70,6 +71,7 @@ class _DayDetailScreenState extends State<DayDetailScreen> {
             child: DayView(
               scheduleDay: schedule,
               progressService: widget.progressService,
+              noteService: widget.noteService,
               year: widget.date.year,
               headerDate: widget.date,
               isFuture: _isFuture,
