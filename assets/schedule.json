@@ -1,0 +1,6275 @@
+[
+  {
+    "day": 1,
+    "date_mmdd": "01-01",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "창세기",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 1,
+        "chapter_end": 1
+      }
+    ]
+  },
+  {
+    "day": 2,
+    "date_mmdd": "01-02",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "창세기",
+        "chapter_start": 4,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 2,
+        "chapter_end": 2
+      }
+    ]
+  },
+  {
+    "day": 3,
+    "date_mmdd": "01-03",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "창세기",
+        "chapter_start": 7,
+        "chapter_end": 9
+      },
+      {
+        "book": "시편",
+        "chapter_start": 3,
+        "chapter_end": 3
+      }
+    ]
+  },
+  {
+    "day": 4,
+    "date_mmdd": "01-04",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "창세기",
+        "chapter_start": 10,
+        "chapter_end": 12
+      },
+      {
+        "book": "시편",
+        "chapter_start": 4,
+        "chapter_end": 4
+      }
+    ]
+  },
+  {
+    "day": 5,
+    "date_mmdd": "01-05",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "창세기",
+        "chapter_start": 13,
+        "chapter_end": 15
+      },
+      {
+        "book": "시편",
+        "chapter_start": 5,
+        "chapter_end": 5
+      }
+    ]
+  },
+  {
+    "day": 6,
+    "date_mmdd": "01-06",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "창세기",
+        "chapter_start": 16,
+        "chapter_end": 18
+      },
+      {
+        "book": "시편",
+        "chapter_start": 6,
+        "chapter_end": 6
+      }
+    ]
+  },
+  {
+    "day": 7,
+    "date_mmdd": "01-07",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "창세기",
+        "chapter_start": 19,
+        "chapter_end": 21
+      },
+      {
+        "book": "시편",
+        "chapter_start": 7,
+        "chapter_end": 7
+      }
+    ]
+  },
+  {
+    "day": 8,
+    "date_mmdd": "01-08",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "창세기",
+        "chapter_start": 22,
+        "chapter_end": 24
+      },
+      {
+        "book": "시편",
+        "chapter_start": 8,
+        "chapter_end": 8
+      }
+    ]
+  },
+  {
+    "day": 9,
+    "date_mmdd": "01-09",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "창세기",
+        "chapter_start": 25,
+        "chapter_end": 27
+      },
+      {
+        "book": "시편",
+        "chapter_start": 9,
+        "chapter_end": 9
+      }
+    ]
+  },
+  {
+    "day": 10,
+    "date_mmdd": "01-10",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "창세기",
+        "chapter_start": 28,
+        "chapter_end": 30
+      },
+      {
+        "book": "시편",
+        "chapter_start": 10,
+        "chapter_end": 10
+      }
+    ]
+  },
+  {
+    "day": 11,
+    "date_mmdd": "01-11",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "창세기",
+        "chapter_start": 31,
+        "chapter_end": 33
+      },
+      {
+        "book": "시편",
+        "chapter_start": 11,
+        "chapter_end": 11
+      }
+    ]
+  },
+  {
+    "day": 12,
+    "date_mmdd": "01-12",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "창세기",
+        "chapter_start": 34,
+        "chapter_end": 36
+      },
+      {
+        "book": "시편",
+        "chapter_start": 12,
+        "chapter_end": 12
+      }
+    ]
+  },
+  {
+    "day": 13,
+    "date_mmdd": "01-13",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "창세기",
+        "chapter_start": 37,
+        "chapter_end": 39
+      },
+      {
+        "book": "시편",
+        "chapter_start": 13,
+        "chapter_end": 13
+      }
+    ]
+  },
+  {
+    "day": 14,
+    "date_mmdd": "01-14",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "창세기",
+        "chapter_start": 40,
+        "chapter_end": 42
+      },
+      {
+        "book": "시편",
+        "chapter_start": 14,
+        "chapter_end": 14
+      }
+    ]
+  },
+  {
+    "day": 15,
+    "date_mmdd": "01-15",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "창세기",
+        "chapter_start": 43,
+        "chapter_end": 44
+      },
+      {
+        "book": "시편",
+        "chapter_start": 15,
+        "chapter_end": 15
+      }
+    ]
+  },
+  {
+    "day": 16,
+    "date_mmdd": "01-16",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "창세기",
+        "chapter_start": 45,
+        "chapter_end": 46
+      },
+      {
+        "book": "시편",
+        "chapter_start": 16,
+        "chapter_end": 16
+      }
+    ]
+  },
+  {
+    "day": 17,
+    "date_mmdd": "01-17",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "창세기",
+        "chapter_start": 47,
+        "chapter_end": 48
+      },
+      {
+        "book": "시편",
+        "chapter_start": 17,
+        "chapter_end": 17
+      }
+    ]
+  },
+  {
+    "day": 18,
+    "date_mmdd": "01-18",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "창세기",
+        "chapter_start": 49,
+        "chapter_end": 50
+      },
+      {
+        "book": "시편",
+        "chapter_start": 18,
+        "chapter_end": 18
+      }
+    ]
+  },
+  {
+    "day": 19,
+    "date_mmdd": "01-19",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "출애굽기",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 19,
+        "chapter_end": 19
+      }
+    ]
+  },
+  {
+    "day": 20,
+    "date_mmdd": "01-20",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "출애굽기",
+        "chapter_start": 4,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 20,
+        "chapter_end": 20
+      }
+    ]
+  },
+  {
+    "day": 21,
+    "date_mmdd": "01-21",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "출애굽기",
+        "chapter_start": 7,
+        "chapter_end": 9
+      },
+      {
+        "book": "시편",
+        "chapter_start": 21,
+        "chapter_end": 21
+      }
+    ]
+  },
+  {
+    "day": 22,
+    "date_mmdd": "01-22",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "출애굽기",
+        "chapter_start": 10,
+        "chapter_end": 12
+      },
+      {
+        "book": "시편",
+        "chapter_start": 22,
+        "chapter_end": 22
+      }
+    ]
+  },
+  {
+    "day": 23,
+    "date_mmdd": "01-23",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "출애굽기",
+        "chapter_start": 13,
+        "chapter_end": 15
+      },
+      {
+        "book": "시편",
+        "chapter_start": 23,
+        "chapter_end": 23
+      }
+    ]
+  },
+  {
+    "day": 24,
+    "date_mmdd": "01-24",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "출애굽기",
+        "chapter_start": 16,
+        "chapter_end": 18
+      },
+      {
+        "book": "시편",
+        "chapter_start": 24,
+        "chapter_end": 24
+      }
+    ]
+  },
+  {
+    "day": 25,
+    "date_mmdd": "01-25",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "출애굽기",
+        "chapter_start": 19,
+        "chapter_end": 21
+      },
+      {
+        "book": "시편",
+        "chapter_start": 25,
+        "chapter_end": 25
+      }
+    ]
+  },
+  {
+    "day": 26,
+    "date_mmdd": "01-26",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "출애굽기",
+        "chapter_start": 22,
+        "chapter_end": 24
+      },
+      {
+        "book": "시편",
+        "chapter_start": 26,
+        "chapter_end": 26
+      }
+    ]
+  },
+  {
+    "day": 27,
+    "date_mmdd": "01-27",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "출애굽기",
+        "chapter_start": 25,
+        "chapter_end": 27
+      },
+      {
+        "book": "시편",
+        "chapter_start": 27,
+        "chapter_end": 27
+      }
+    ]
+  },
+  {
+    "day": 28,
+    "date_mmdd": "01-28",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "출애굽기",
+        "chapter_start": 28,
+        "chapter_end": 30
+      },
+      {
+        "book": "시편",
+        "chapter_start": 28,
+        "chapter_end": 28
+      }
+    ]
+  },
+  {
+    "day": 29,
+    "date_mmdd": "01-29",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "출애굽기",
+        "chapter_start": 31,
+        "chapter_end": 33
+      },
+      {
+        "book": "시편",
+        "chapter_start": 29,
+        "chapter_end": 29
+      }
+    ]
+  },
+  {
+    "day": 30,
+    "date_mmdd": "01-30",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "출애굽기",
+        "chapter_start": 34,
+        "chapter_end": 36
+      },
+      {
+        "book": "시편",
+        "chapter_start": 30,
+        "chapter_end": 30
+      }
+    ]
+  },
+  {
+    "day": 31,
+    "date_mmdd": "01-31",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "출애굽기",
+        "chapter_start": 37,
+        "chapter_end": 38
+      },
+      {
+        "book": "시편",
+        "chapter_start": 31,
+        "chapter_end": 31
+      }
+    ]
+  },
+  {
+    "day": 32,
+    "date_mmdd": "02-01",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "출애굽기",
+        "chapter_start": 39,
+        "chapter_end": 40
+      },
+      {
+        "book": "시편",
+        "chapter_start": 32,
+        "chapter_end": 32
+      }
+    ]
+  },
+  {
+    "day": 33,
+    "date_mmdd": "02-02",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "레위기",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 33,
+        "chapter_end": 33
+      }
+    ]
+  },
+  {
+    "day": 34,
+    "date_mmdd": "02-03",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "레위기",
+        "chapter_start": 4,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 34,
+        "chapter_end": 34
+      }
+    ]
+  },
+  {
+    "day": 35,
+    "date_mmdd": "02-04",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "레위기",
+        "chapter_start": 7,
+        "chapter_end": 9
+      },
+      {
+        "book": "시편",
+        "chapter_start": 35,
+        "chapter_end": 35
+      }
+    ]
+  },
+  {
+    "day": 36,
+    "date_mmdd": "02-05",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "레위기",
+        "chapter_start": 10,
+        "chapter_end": 12
+      },
+      {
+        "book": "시편",
+        "chapter_start": 36,
+        "chapter_end": 36
+      }
+    ]
+  },
+  {
+    "day": 37,
+    "date_mmdd": "02-06",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "레위기",
+        "chapter_start": 13,
+        "chapter_end": 15
+      },
+      {
+        "book": "시편",
+        "chapter_start": 37,
+        "chapter_end": 37
+      }
+    ]
+  },
+  {
+    "day": 38,
+    "date_mmdd": "02-07",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "레위기",
+        "chapter_start": 16,
+        "chapter_end": 17
+      },
+      {
+        "book": "시편",
+        "chapter_start": 38,
+        "chapter_end": 38
+      }
+    ]
+  },
+  {
+    "day": 39,
+    "date_mmdd": "02-08",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "레위기",
+        "chapter_start": 18,
+        "chapter_end": 19
+      },
+      {
+        "book": "시편",
+        "chapter_start": 39,
+        "chapter_end": 39
+      }
+    ]
+  },
+  {
+    "day": 40,
+    "date_mmdd": "02-09",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "레위기",
+        "chapter_start": 20,
+        "chapter_end": 21
+      },
+      {
+        "book": "시편",
+        "chapter_start": 40,
+        "chapter_end": 40
+      }
+    ]
+  },
+  {
+    "day": 41,
+    "date_mmdd": "02-10",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "레위기",
+        "chapter_start": 22,
+        "chapter_end": 23
+      },
+      {
+        "book": "시편",
+        "chapter_start": 41,
+        "chapter_end": 41
+      }
+    ]
+  },
+  {
+    "day": 42,
+    "date_mmdd": "02-11",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "레위기",
+        "chapter_start": 24,
+        "chapter_end": 25
+      },
+      {
+        "book": "시편",
+        "chapter_start": 42,
+        "chapter_end": 42
+      }
+    ]
+  },
+  {
+    "day": 43,
+    "date_mmdd": "02-12",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "레위기",
+        "chapter_start": 26,
+        "chapter_end": 27
+      },
+      {
+        "book": "시편",
+        "chapter_start": 43,
+        "chapter_end": 43
+      }
+    ]
+  },
+  {
+    "day": 44,
+    "date_mmdd": "02-13",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "민수기",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 44,
+        "chapter_end": 44
+      }
+    ]
+  },
+  {
+    "day": 45,
+    "date_mmdd": "02-14",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "민수기",
+        "chapter_start": 4,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 45,
+        "chapter_end": 45
+      }
+    ]
+  },
+  {
+    "day": 46,
+    "date_mmdd": "02-15",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "민수기",
+        "chapter_start": 7,
+        "chapter_end": 9
+      },
+      {
+        "book": "시편",
+        "chapter_start": 46,
+        "chapter_end": 46
+      }
+    ]
+  },
+  {
+    "day": 47,
+    "date_mmdd": "02-16",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "민수기",
+        "chapter_start": 10,
+        "chapter_end": 12
+      },
+      {
+        "book": "시편",
+        "chapter_start": 47,
+        "chapter_end": 47
+      }
+    ]
+  },
+  {
+    "day": 48,
+    "date_mmdd": "02-17",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "민수기",
+        "chapter_start": 13,
+        "chapter_end": 15
+      },
+      {
+        "book": "시편",
+        "chapter_start": 48,
+        "chapter_end": 48
+      }
+    ]
+  },
+  {
+    "day": 49,
+    "date_mmdd": "02-18",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "민수기",
+        "chapter_start": 16,
+        "chapter_end": 18
+      },
+      {
+        "book": "시편",
+        "chapter_start": 49,
+        "chapter_end": 49
+      }
+    ]
+  },
+  {
+    "day": 50,
+    "date_mmdd": "02-19",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "민수기",
+        "chapter_start": 19,
+        "chapter_end": 20
+      },
+      {
+        "book": "시편",
+        "chapter_start": 50,
+        "chapter_end": 50
+      }
+    ]
+  },
+  {
+    "day": 51,
+    "date_mmdd": "02-20",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "민수기",
+        "chapter_start": 21,
+        "chapter_end": 22
+      },
+      {
+        "book": "시편",
+        "chapter_start": 51,
+        "chapter_end": 51
+      }
+    ]
+  },
+  {
+    "day": 52,
+    "date_mmdd": "02-21",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "민수기",
+        "chapter_start": 23,
+        "chapter_end": 24
+      },
+      {
+        "book": "시편",
+        "chapter_start": 52,
+        "chapter_end": 52
+      }
+    ]
+  },
+  {
+    "day": 53,
+    "date_mmdd": "02-22",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "민수기",
+        "chapter_start": 25,
+        "chapter_end": 26
+      },
+      {
+        "book": "시편",
+        "chapter_start": 53,
+        "chapter_end": 53
+      }
+    ]
+  },
+  {
+    "day": 54,
+    "date_mmdd": "02-23",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "민수기",
+        "chapter_start": 27,
+        "chapter_end": 28
+      },
+      {
+        "book": "시편",
+        "chapter_start": 54,
+        "chapter_end": 54
+      }
+    ]
+  },
+  {
+    "day": 55,
+    "date_mmdd": "02-24",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "민수기",
+        "chapter_start": 29,
+        "chapter_end": 30
+      },
+      {
+        "book": "시편",
+        "chapter_start": 55,
+        "chapter_end": 55
+      }
+    ]
+  },
+  {
+    "day": 56,
+    "date_mmdd": "02-25",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "민수기",
+        "chapter_start": 31,
+        "chapter_end": 32
+      },
+      {
+        "book": "시편",
+        "chapter_start": 56,
+        "chapter_end": 56
+      }
+    ]
+  },
+  {
+    "day": 57,
+    "date_mmdd": "02-26",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "민수기",
+        "chapter_start": 33,
+        "chapter_end": 34
+      },
+      {
+        "book": "시편",
+        "chapter_start": 57,
+        "chapter_end": 57
+      }
+    ]
+  },
+  {
+    "day": 58,
+    "date_mmdd": "02-27",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "민수기",
+        "chapter_start": 35,
+        "chapter_end": 36
+      },
+      {
+        "book": "시편",
+        "chapter_start": 58,
+        "chapter_end": 58
+      }
+    ]
+  },
+  {
+    "day": 59,
+    "date_mmdd": "02-28",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "신명기",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 59,
+        "chapter_end": 59
+      }
+    ]
+  },
+  {
+    "day": 60,
+    "date_mmdd": "03-01",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "신명기",
+        "chapter_start": 4,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 60,
+        "chapter_end": 60
+      }
+    ]
+  },
+  {
+    "day": 61,
+    "date_mmdd": "03-02",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "신명기",
+        "chapter_start": 7,
+        "chapter_end": 9
+      },
+      {
+        "book": "시편",
+        "chapter_start": 61,
+        "chapter_end": 61
+      }
+    ]
+  },
+  {
+    "day": 62,
+    "date_mmdd": "03-03",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "신명기",
+        "chapter_start": 10,
+        "chapter_end": 12
+      },
+      {
+        "book": "시편",
+        "chapter_start": 62,
+        "chapter_end": 62
+      }
+    ]
+  },
+  {
+    "day": 63,
+    "date_mmdd": "03-04",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "신명기",
+        "chapter_start": 13,
+        "chapter_end": 14
+      },
+      {
+        "book": "시편",
+        "chapter_start": 63,
+        "chapter_end": 63
+      }
+    ]
+  },
+  {
+    "day": 64,
+    "date_mmdd": "03-05",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "신명기",
+        "chapter_start": 15,
+        "chapter_end": 16
+      },
+      {
+        "book": "시편",
+        "chapter_start": 64,
+        "chapter_end": 64
+      }
+    ]
+  },
+  {
+    "day": 65,
+    "date_mmdd": "03-06",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "신명기",
+        "chapter_start": 17,
+        "chapter_end": 18
+      },
+      {
+        "book": "시편",
+        "chapter_start": 65,
+        "chapter_end": 65
+      }
+    ]
+  },
+  {
+    "day": 66,
+    "date_mmdd": "03-07",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "신명기",
+        "chapter_start": 19,
+        "chapter_end": 20
+      },
+      {
+        "book": "시편",
+        "chapter_start": 66,
+        "chapter_end": 66
+      }
+    ]
+  },
+  {
+    "day": 67,
+    "date_mmdd": "03-08",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "신명기",
+        "chapter_start": 21,
+        "chapter_end": 22
+      },
+      {
+        "book": "시편",
+        "chapter_start": 67,
+        "chapter_end": 67
+      }
+    ]
+  },
+  {
+    "day": 68,
+    "date_mmdd": "03-09",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "신명기",
+        "chapter_start": 23,
+        "chapter_end": 24
+      },
+      {
+        "book": "시편",
+        "chapter_start": 68,
+        "chapter_end": 68
+      }
+    ]
+  },
+  {
+    "day": 69,
+    "date_mmdd": "03-10",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "신명기",
+        "chapter_start": 25,
+        "chapter_end": 26
+      },
+      {
+        "book": "시편",
+        "chapter_start": 69,
+        "chapter_end": 69
+      }
+    ]
+  },
+  {
+    "day": 70,
+    "date_mmdd": "03-11",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "신명기",
+        "chapter_start": 27,
+        "chapter_end": 28
+      },
+      {
+        "book": "시편",
+        "chapter_start": 70,
+        "chapter_end": 70
+      }
+    ]
+  },
+  {
+    "day": 71,
+    "date_mmdd": "03-12",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "신명기",
+        "chapter_start": 29,
+        "chapter_end": 30
+      },
+      {
+        "book": "시편",
+        "chapter_start": 71,
+        "chapter_end": 71
+      }
+    ]
+  },
+  {
+    "day": 72,
+    "date_mmdd": "03-13",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "신명기",
+        "chapter_start": 31,
+        "chapter_end": 32
+      },
+      {
+        "book": "시편",
+        "chapter_start": 72,
+        "chapter_end": 72
+      }
+    ]
+  },
+  {
+    "day": 73,
+    "date_mmdd": "03-14",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "신명기",
+        "chapter_start": 33,
+        "chapter_end": 34
+      },
+      {
+        "book": "시편",
+        "chapter_start": 73,
+        "chapter_end": 73
+      }
+    ]
+  },
+  {
+    "day": 74,
+    "date_mmdd": "03-15",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "여호수아",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 74,
+        "chapter_end": 74
+      }
+    ]
+  },
+  {
+    "day": 75,
+    "date_mmdd": "03-16",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "여호수아",
+        "chapter_start": 4,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 75,
+        "chapter_end": 75
+      }
+    ]
+  },
+  {
+    "day": 76,
+    "date_mmdd": "03-17",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "여호수아",
+        "chapter_start": 7,
+        "chapter_end": 9
+      },
+      {
+        "book": "시편",
+        "chapter_start": 76,
+        "chapter_end": 76
+      }
+    ]
+  },
+  {
+    "day": 77,
+    "date_mmdd": "03-18",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "여호수아",
+        "chapter_start": 10,
+        "chapter_end": 12
+      },
+      {
+        "book": "시편",
+        "chapter_start": 77,
+        "chapter_end": 77
+      }
+    ]
+  },
+  {
+    "day": 78,
+    "date_mmdd": "03-19",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "여호수아",
+        "chapter_start": 13,
+        "chapter_end": 15
+      },
+      {
+        "book": "시편",
+        "chapter_start": 78,
+        "chapter_end": 78
+      }
+    ]
+  },
+  {
+    "day": 79,
+    "date_mmdd": "03-20",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "여호수아",
+        "chapter_start": 16,
+        "chapter_end": 18
+      },
+      {
+        "book": "시편",
+        "chapter_start": 79,
+        "chapter_end": 79
+      }
+    ]
+  },
+  {
+    "day": 80,
+    "date_mmdd": "03-21",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "여호수아",
+        "chapter_start": 19,
+        "chapter_end": 20
+      },
+      {
+        "book": "시편",
+        "chapter_start": 80,
+        "chapter_end": 80
+      }
+    ]
+  },
+  {
+    "day": 81,
+    "date_mmdd": "03-22",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "여호수아",
+        "chapter_start": 21,
+        "chapter_end": 22
+      },
+      {
+        "book": "시편",
+        "chapter_start": 81,
+        "chapter_end": 81
+      }
+    ]
+  },
+  {
+    "day": 82,
+    "date_mmdd": "03-23",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "여호수아",
+        "chapter_start": 23,
+        "chapter_end": 24
+      },
+      {
+        "book": "시편",
+        "chapter_start": 82,
+        "chapter_end": 82
+      }
+    ]
+  },
+  {
+    "day": 83,
+    "date_mmdd": "03-24",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "사사기",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 83,
+        "chapter_end": 83
+      }
+    ]
+  },
+  {
+    "day": 84,
+    "date_mmdd": "03-25",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "사사기",
+        "chapter_start": 4,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 84,
+        "chapter_end": 84
+      }
+    ]
+  },
+  {
+    "day": 85,
+    "date_mmdd": "03-26",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "사사기",
+        "chapter_start": 7,
+        "chapter_end": 9
+      },
+      {
+        "book": "시편",
+        "chapter_start": 85,
+        "chapter_end": 85
+      }
+    ]
+  },
+  {
+    "day": 86,
+    "date_mmdd": "03-27",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "사사기",
+        "chapter_start": 10,
+        "chapter_end": 11
+      },
+      {
+        "book": "시편",
+        "chapter_start": 86,
+        "chapter_end": 86
+      }
+    ]
+  },
+  {
+    "day": 87,
+    "date_mmdd": "03-28",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "사사기",
+        "chapter_start": 12,
+        "chapter_end": 13
+      },
+      {
+        "book": "시편",
+        "chapter_start": 87,
+        "chapter_end": 87
+      }
+    ]
+  },
+  {
+    "day": 88,
+    "date_mmdd": "03-29",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "사사기",
+        "chapter_start": 14,
+        "chapter_end": 15
+      },
+      {
+        "book": "시편",
+        "chapter_start": 88,
+        "chapter_end": 88
+      }
+    ]
+  },
+  {
+    "day": 89,
+    "date_mmdd": "03-30",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "사사기",
+        "chapter_start": 16,
+        "chapter_end": 17
+      },
+      {
+        "book": "시편",
+        "chapter_start": 89,
+        "chapter_end": 89
+      }
+    ]
+  },
+  {
+    "day": 90,
+    "date_mmdd": "03-31",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "사사기",
+        "chapter_start": 18,
+        "chapter_end": 19
+      },
+      {
+        "book": "시편",
+        "chapter_start": 90,
+        "chapter_end": 90
+      }
+    ]
+  },
+  {
+    "day": 91,
+    "date_mmdd": "04-01",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "사사기",
+        "chapter_start": 20,
+        "chapter_end": 21
+      },
+      {
+        "book": "시편",
+        "chapter_start": 91,
+        "chapter_end": 91
+      }
+    ]
+  },
+  {
+    "day": 92,
+    "date_mmdd": "04-02",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "룻기",
+        "chapter_start": 1,
+        "chapter_end": 2
+      },
+      {
+        "book": "시편",
+        "chapter_start": 92,
+        "chapter_end": 92
+      }
+    ]
+  },
+  {
+    "day": 93,
+    "date_mmdd": "04-03",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "룻기",
+        "chapter_start": 3,
+        "chapter_end": 4
+      },
+      {
+        "book": "시편",
+        "chapter_start": 93,
+        "chapter_end": 93
+      }
+    ]
+  },
+  {
+    "day": 94,
+    "date_mmdd": "04-04",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "사무엘상",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 94,
+        "chapter_end": 94
+      }
+    ]
+  },
+  {
+    "day": 95,
+    "date_mmdd": "04-05",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "사무엘상",
+        "chapter_start": 4,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 95,
+        "chapter_end": 95
+      }
+    ]
+  },
+  {
+    "day": 96,
+    "date_mmdd": "04-06",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "사무엘상",
+        "chapter_start": 7,
+        "chapter_end": 9
+      },
+      {
+        "book": "시편",
+        "chapter_start": 96,
+        "chapter_end": 96
+      }
+    ]
+  },
+  {
+    "day": 97,
+    "date_mmdd": "04-07",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "사무엘상",
+        "chapter_start": 10,
+        "chapter_end": 12
+      },
+      {
+        "book": "시편",
+        "chapter_start": 97,
+        "chapter_end": 97
+      }
+    ]
+  },
+  {
+    "day": 98,
+    "date_mmdd": "04-08",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "사무엘상",
+        "chapter_start": 13,
+        "chapter_end": 15
+      },
+      {
+        "book": "시편",
+        "chapter_start": 98,
+        "chapter_end": 98
+      }
+    ]
+  },
+  {
+    "day": 99,
+    "date_mmdd": "04-09",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "사무엘상",
+        "chapter_start": 16,
+        "chapter_end": 17
+      },
+      {
+        "book": "시편",
+        "chapter_start": 99,
+        "chapter_end": 99
+      }
+    ]
+  },
+  {
+    "day": 100,
+    "date_mmdd": "04-10",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "사무엘상",
+        "chapter_start": 18,
+        "chapter_end": 19
+      },
+      {
+        "book": "시편",
+        "chapter_start": 100,
+        "chapter_end": 100
+      }
+    ]
+  },
+  {
+    "day": 101,
+    "date_mmdd": "04-11",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "사무엘상",
+        "chapter_start": 20,
+        "chapter_end": 21
+      },
+      {
+        "book": "시편",
+        "chapter_start": 101,
+        "chapter_end": 101
+      }
+    ]
+  },
+  {
+    "day": 102,
+    "date_mmdd": "04-12",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "사무엘상",
+        "chapter_start": 22,
+        "chapter_end": 23
+      },
+      {
+        "book": "시편",
+        "chapter_start": 102,
+        "chapter_end": 102
+      }
+    ]
+  },
+  {
+    "day": 103,
+    "date_mmdd": "04-13",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "사무엘상",
+        "chapter_start": 24,
+        "chapter_end": 25
+      },
+      {
+        "book": "시편",
+        "chapter_start": 103,
+        "chapter_end": 103
+      }
+    ]
+  },
+  {
+    "day": 104,
+    "date_mmdd": "04-14",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "사무엘상",
+        "chapter_start": 26,
+        "chapter_end": 27
+      },
+      {
+        "book": "시편",
+        "chapter_start": 104,
+        "chapter_end": 104
+      }
+    ]
+  },
+  {
+    "day": 105,
+    "date_mmdd": "04-15",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "사무엘상",
+        "chapter_start": 28,
+        "chapter_end": 29
+      },
+      {
+        "book": "시편",
+        "chapter_start": 105,
+        "chapter_end": 105
+      }
+    ]
+  },
+  {
+    "day": 106,
+    "date_mmdd": "04-16",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "사무엘상",
+        "chapter_start": 30,
+        "chapter_end": 31
+      },
+      {
+        "book": "시편",
+        "chapter_start": 106,
+        "chapter_end": 106
+      }
+    ]
+  },
+  {
+    "day": 107,
+    "date_mmdd": "04-17",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "사무엘하",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 107,
+        "chapter_end": 107
+      }
+    ]
+  },
+  {
+    "day": 108,
+    "date_mmdd": "04-18",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "사무엘하",
+        "chapter_start": 4,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 108,
+        "chapter_end": 108
+      }
+    ]
+  },
+  {
+    "day": 109,
+    "date_mmdd": "04-19",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "사무엘하",
+        "chapter_start": 7,
+        "chapter_end": 8
+      },
+      {
+        "book": "시편",
+        "chapter_start": 109,
+        "chapter_end": 109
+      }
+    ]
+  },
+  {
+    "day": 110,
+    "date_mmdd": "04-20",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "사무엘하",
+        "chapter_start": 9,
+        "chapter_end": 10
+      },
+      {
+        "book": "시편",
+        "chapter_start": 110,
+        "chapter_end": 110
+      }
+    ]
+  },
+  {
+    "day": 111,
+    "date_mmdd": "04-21",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "사무엘하",
+        "chapter_start": 11,
+        "chapter_end": 12
+      },
+      {
+        "book": "시편",
+        "chapter_start": 111,
+        "chapter_end": 111
+      }
+    ]
+  },
+  {
+    "day": 112,
+    "date_mmdd": "04-22",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "사무엘하",
+        "chapter_start": 13,
+        "chapter_end": 14
+      },
+      {
+        "book": "시편",
+        "chapter_start": 112,
+        "chapter_end": 112
+      }
+    ]
+  },
+  {
+    "day": 113,
+    "date_mmdd": "04-23",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "사무엘하",
+        "chapter_start": 15,
+        "chapter_end": 16
+      },
+      {
+        "book": "시편",
+        "chapter_start": 113,
+        "chapter_end": 113
+      }
+    ]
+  },
+  {
+    "day": 114,
+    "date_mmdd": "04-24",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "사무엘하",
+        "chapter_start": 17,
+        "chapter_end": 18
+      },
+      {
+        "book": "시편",
+        "chapter_start": 114,
+        "chapter_end": 114
+      }
+    ]
+  },
+  {
+    "day": 115,
+    "date_mmdd": "04-25",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "사무엘하",
+        "chapter_start": 19,
+        "chapter_end": 20
+      },
+      {
+        "book": "시편",
+        "chapter_start": 115,
+        "chapter_end": 115
+      }
+    ]
+  },
+  {
+    "day": 116,
+    "date_mmdd": "04-26",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "사무엘하",
+        "chapter_start": 21,
+        "chapter_end": 22
+      },
+      {
+        "book": "시편",
+        "chapter_start": 116,
+        "chapter_end": 116
+      }
+    ]
+  },
+  {
+    "day": 117,
+    "date_mmdd": "04-27",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "사무엘하",
+        "chapter_start": 23,
+        "chapter_end": 24
+      },
+      {
+        "book": "시편",
+        "chapter_start": 117,
+        "chapter_end": 117
+      }
+    ]
+  },
+  {
+    "day": 118,
+    "date_mmdd": "04-28",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "열왕기상",
+        "chapter_start": 1,
+        "chapter_end": 2
+      },
+      {
+        "book": "시편",
+        "chapter_start": 118,
+        "chapter_end": 118
+      }
+    ]
+  },
+  {
+    "day": 119,
+    "date_mmdd": "04-29",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "열왕기상",
+        "chapter_start": 3,
+        "chapter_end": 4
+      },
+      {
+        "book": "시편",
+        "chapter_start": 119,
+        "chapter_end": 119,
+        "verse_start": 1,
+        "verse_end": 32
+      }
+    ]
+  },
+  {
+    "day": 120,
+    "date_mmdd": "04-30",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "열왕기상",
+        "chapter_start": 5,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 119,
+        "chapter_end": 119,
+        "verse_start": 33,
+        "verse_end": 64
+      }
+    ]
+  },
+  {
+    "day": 121,
+    "date_mmdd": "05-01",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "열왕기상",
+        "chapter_start": 7,
+        "chapter_end": 8
+      },
+      {
+        "book": "시편",
+        "chapter_start": 119,
+        "chapter_end": 119,
+        "verse_start": 65,
+        "verse_end": 96
+      }
+    ]
+  },
+  {
+    "day": 122,
+    "date_mmdd": "05-02",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "열왕기상",
+        "chapter_start": 9,
+        "chapter_end": 10
+      },
+      {
+        "book": "시편",
+        "chapter_start": 119,
+        "chapter_end": 119,
+        "verse_start": 97,
+        "verse_end": 128
+      }
+    ]
+  },
+  {
+    "day": 123,
+    "date_mmdd": "05-03",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "열왕기상",
+        "chapter_start": 11,
+        "chapter_end": 12
+      },
+      {
+        "book": "시편",
+        "chapter_start": 119,
+        "chapter_end": 119,
+        "verse_start": 129,
+        "verse_end": 152
+      }
+    ]
+  },
+  {
+    "day": 124,
+    "date_mmdd": "05-04",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "열왕기상",
+        "chapter_start": 13,
+        "chapter_end": 13
+      },
+      {
+        "book": "시편",
+        "chapter_start": 119,
+        "chapter_end": 119,
+        "verse_start": 153,
+        "verse_end": 176
+      }
+    ]
+  },
+  {
+    "day": 125,
+    "date_mmdd": "05-05",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "열왕기상",
+        "chapter_start": 14,
+        "chapter_end": 14
+      },
+      {
+        "book": "시편",
+        "chapter_start": 120,
+        "chapter_end": 120
+      }
+    ]
+  },
+  {
+    "day": 126,
+    "date_mmdd": "05-06",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "열왕기상",
+        "chapter_start": 15,
+        "chapter_end": 15
+      },
+      {
+        "book": "시편",
+        "chapter_start": 121,
+        "chapter_end": 121
+      }
+    ]
+  },
+  {
+    "day": 127,
+    "date_mmdd": "05-07",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "열왕기상",
+        "chapter_start": 16,
+        "chapter_end": 16
+      },
+      {
+        "book": "시편",
+        "chapter_start": 122,
+        "chapter_end": 122
+      }
+    ]
+  },
+  {
+    "day": 128,
+    "date_mmdd": "05-08",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "열왕기상",
+        "chapter_start": 17,
+        "chapter_end": 17
+      },
+      {
+        "book": "시편",
+        "chapter_start": 123,
+        "chapter_end": 123
+      }
+    ]
+  },
+  {
+    "day": 129,
+    "date_mmdd": "05-09",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "열왕기상",
+        "chapter_start": 18,
+        "chapter_end": 18
+      },
+      {
+        "book": "시편",
+        "chapter_start": 124,
+        "chapter_end": 124
+      }
+    ]
+  },
+  {
+    "day": 130,
+    "date_mmdd": "05-10",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "열왕기상",
+        "chapter_start": 19,
+        "chapter_end": 19
+      },
+      {
+        "book": "시편",
+        "chapter_start": 125,
+        "chapter_end": 125
+      }
+    ]
+  },
+  {
+    "day": 131,
+    "date_mmdd": "05-11",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "열왕기상",
+        "chapter_start": 20,
+        "chapter_end": 20
+      },
+      {
+        "book": "시편",
+        "chapter_start": 126,
+        "chapter_end": 126
+      }
+    ]
+  },
+  {
+    "day": 132,
+    "date_mmdd": "05-12",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "열왕기상",
+        "chapter_start": 21,
+        "chapter_end": 21
+      },
+      {
+        "book": "시편",
+        "chapter_start": 127,
+        "chapter_end": 127
+      }
+    ]
+  },
+  {
+    "day": 133,
+    "date_mmdd": "05-13",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "열왕기상",
+        "chapter_start": 22,
+        "chapter_end": 22
+      },
+      {
+        "book": "시편",
+        "chapter_start": 128,
+        "chapter_end": 128
+      }
+    ]
+  },
+  {
+    "day": 134,
+    "date_mmdd": "05-14",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "열왕기하",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 129,
+        "chapter_end": 129
+      }
+    ]
+  },
+  {
+    "day": 135,
+    "date_mmdd": "05-15",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "열왕기하",
+        "chapter_start": 4,
+        "chapter_end": 5
+      },
+      {
+        "book": "시편",
+        "chapter_start": 130,
+        "chapter_end": 130
+      }
+    ]
+  },
+  {
+    "day": 136,
+    "date_mmdd": "05-16",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "열왕기하",
+        "chapter_start": 6,
+        "chapter_end": 7
+      },
+      {
+        "book": "시편",
+        "chapter_start": 131,
+        "chapter_end": 131
+      }
+    ]
+  },
+  {
+    "day": 137,
+    "date_mmdd": "05-17",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "열왕기하",
+        "chapter_start": 8,
+        "chapter_end": 9
+      },
+      {
+        "book": "시편",
+        "chapter_start": 132,
+        "chapter_end": 132
+      }
+    ]
+  },
+  {
+    "day": 138,
+    "date_mmdd": "05-18",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "열왕기하",
+        "chapter_start": 10,
+        "chapter_end": 11
+      },
+      {
+        "book": "시편",
+        "chapter_start": 133,
+        "chapter_end": 133
+      }
+    ]
+  },
+  {
+    "day": 139,
+    "date_mmdd": "05-19",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "열왕기하",
+        "chapter_start": 12,
+        "chapter_end": 13
+      },
+      {
+        "book": "시편",
+        "chapter_start": 134,
+        "chapter_end": 134
+      }
+    ]
+  },
+  {
+    "day": 140,
+    "date_mmdd": "05-20",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "열왕기하",
+        "chapter_start": 14,
+        "chapter_end": 15
+      },
+      {
+        "book": "시편",
+        "chapter_start": 135,
+        "chapter_end": 135
+      }
+    ]
+  },
+  {
+    "day": 141,
+    "date_mmdd": "05-21",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "열왕기하",
+        "chapter_start": 16,
+        "chapter_end": 17
+      },
+      {
+        "book": "시편",
+        "chapter_start": 136,
+        "chapter_end": 136
+      }
+    ]
+  },
+  {
+    "day": 142,
+    "date_mmdd": "05-22",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "열왕기하",
+        "chapter_start": 18,
+        "chapter_end": 19
+      },
+      {
+        "book": "시편",
+        "chapter_start": 137,
+        "chapter_end": 137
+      }
+    ]
+  },
+  {
+    "day": 143,
+    "date_mmdd": "05-23",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "열왕기하",
+        "chapter_start": 20,
+        "chapter_end": 21
+      },
+      {
+        "book": "시편",
+        "chapter_start": 138,
+        "chapter_end": 138
+      }
+    ]
+  },
+  {
+    "day": 144,
+    "date_mmdd": "05-24",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "열왕기하",
+        "chapter_start": 22,
+        "chapter_end": 23
+      },
+      {
+        "book": "시편",
+        "chapter_start": 139,
+        "chapter_end": 139
+      }
+    ]
+  },
+  {
+    "day": 145,
+    "date_mmdd": "05-25",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "열왕기하",
+        "chapter_start": 24,
+        "chapter_end": 25
+      },
+      {
+        "book": "시편",
+        "chapter_start": 140,
+        "chapter_end": 140
+      }
+    ]
+  },
+  {
+    "day": 146,
+    "date_mmdd": "05-26",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "역대상",
+        "chapter_start": 1,
+        "chapter_end": 10
+      },
+      {
+        "book": "시편",
+        "chapter_start": 141,
+        "chapter_end": 141
+      }
+    ]
+  },
+  {
+    "day": 147,
+    "date_mmdd": "05-27",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "역대상",
+        "chapter_start": 11,
+        "chapter_end": 20
+      },
+      {
+        "book": "시편",
+        "chapter_start": 142,
+        "chapter_end": 142
+      }
+    ]
+  },
+  {
+    "day": 148,
+    "date_mmdd": "05-28",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "역대상",
+        "chapter_start": 21,
+        "chapter_end": 29
+      },
+      {
+        "book": "시편",
+        "chapter_start": 143,
+        "chapter_end": 143
+      }
+    ]
+  },
+  {
+    "day": 149,
+    "date_mmdd": "05-29",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "역대하",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 144,
+        "chapter_end": 144
+      }
+    ]
+  },
+  {
+    "day": 150,
+    "date_mmdd": "05-30",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "역대하",
+        "chapter_start": 4,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 145,
+        "chapter_end": 145
+      }
+    ]
+  },
+  {
+    "day": 151,
+    "date_mmdd": "05-31",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "역대하",
+        "chapter_start": 7,
+        "chapter_end": 9
+      },
+      {
+        "book": "시편",
+        "chapter_start": 146,
+        "chapter_end": 146
+      }
+    ]
+  },
+  {
+    "day": 152,
+    "date_mmdd": "06-01",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "역대하",
+        "chapter_start": 10,
+        "chapter_end": 12
+      },
+      {
+        "book": "시편",
+        "chapter_start": 147,
+        "chapter_end": 147
+      }
+    ]
+  },
+  {
+    "day": 153,
+    "date_mmdd": "06-02",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "역대하",
+        "chapter_start": 13,
+        "chapter_end": 15
+      },
+      {
+        "book": "시편",
+        "chapter_start": 148,
+        "chapter_end": 148
+      }
+    ]
+  },
+  {
+    "day": 154,
+    "date_mmdd": "06-03",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "역대하",
+        "chapter_start": 16,
+        "chapter_end": 18
+      },
+      {
+        "book": "시편",
+        "chapter_start": 149,
+        "chapter_end": 149
+      }
+    ]
+  },
+  {
+    "day": 155,
+    "date_mmdd": "06-04",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "역대하",
+        "chapter_start": 19,
+        "chapter_end": 21
+      },
+      {
+        "book": "시편",
+        "chapter_start": 150,
+        "chapter_end": 150
+      }
+    ]
+  },
+  {
+    "day": 156,
+    "date_mmdd": "06-05",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "역대하",
+        "chapter_start": 22,
+        "chapter_end": 24
+      },
+      {
+        "book": "시편",
+        "chapter_start": 1,
+        "chapter_end": 1
+      }
+    ]
+  },
+  {
+    "day": 157,
+    "date_mmdd": "06-06",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "역대하",
+        "chapter_start": 25,
+        "chapter_end": 27
+      },
+      {
+        "book": "시편",
+        "chapter_start": 2,
+        "chapter_end": 2
+      }
+    ]
+  },
+  {
+    "day": 158,
+    "date_mmdd": "06-07",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "역대하",
+        "chapter_start": 28,
+        "chapter_end": 30
+      },
+      {
+        "book": "시편",
+        "chapter_start": 3,
+        "chapter_end": 3
+      }
+    ]
+  },
+  {
+    "day": 159,
+    "date_mmdd": "06-08",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "역대하",
+        "chapter_start": 31,
+        "chapter_end": 32
+      },
+      {
+        "book": "시편",
+        "chapter_start": 4,
+        "chapter_end": 4
+      }
+    ]
+  },
+  {
+    "day": 160,
+    "date_mmdd": "06-09",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "역대하",
+        "chapter_start": 33,
+        "chapter_end": 34
+      },
+      {
+        "book": "시편",
+        "chapter_start": 5,
+        "chapter_end": 5
+      }
+    ]
+  },
+  {
+    "day": 161,
+    "date_mmdd": "06-10",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "역대하",
+        "chapter_start": 35,
+        "chapter_end": 36
+      },
+      {
+        "book": "시편",
+        "chapter_start": 6,
+        "chapter_end": 6
+      }
+    ]
+  },
+  {
+    "day": 162,
+    "date_mmdd": "06-11",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "에스라",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 7,
+        "chapter_end": 7
+      }
+    ]
+  },
+  {
+    "day": 163,
+    "date_mmdd": "06-12",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "에스라",
+        "chapter_start": 4,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 8,
+        "chapter_end": 8
+      }
+    ]
+  },
+  {
+    "day": 164,
+    "date_mmdd": "06-13",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "에스라",
+        "chapter_start": 7,
+        "chapter_end": 8
+      },
+      {
+        "book": "시편",
+        "chapter_start": 9,
+        "chapter_end": 9
+      }
+    ]
+  },
+  {
+    "day": 165,
+    "date_mmdd": "06-14",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "에스라",
+        "chapter_start": 9,
+        "chapter_end": 10
+      },
+      {
+        "book": "시편",
+        "chapter_start": 10,
+        "chapter_end": 10
+      }
+    ]
+  },
+  {
+    "day": 166,
+    "date_mmdd": "06-15",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "느헤미야",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 11,
+        "chapter_end": 11
+      }
+    ]
+  },
+  {
+    "day": 167,
+    "date_mmdd": "06-16",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "느헤미야",
+        "chapter_start": 4,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 12,
+        "chapter_end": 12
+      }
+    ]
+  },
+  {
+    "day": 168,
+    "date_mmdd": "06-17",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "느헤미야",
+        "chapter_start": 7,
+        "chapter_end": 9
+      },
+      {
+        "book": "시편",
+        "chapter_start": 13,
+        "chapter_end": 13
+      }
+    ]
+  },
+  {
+    "day": 169,
+    "date_mmdd": "06-18",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "느헤미야",
+        "chapter_start": 10,
+        "chapter_end": 11
+      },
+      {
+        "book": "시편",
+        "chapter_start": 14,
+        "chapter_end": 14
+      }
+    ]
+  },
+  {
+    "day": 170,
+    "date_mmdd": "06-19",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "느헤미야",
+        "chapter_start": 12,
+        "chapter_end": 13
+      },
+      {
+        "book": "시편",
+        "chapter_start": 15,
+        "chapter_end": 15
+      }
+    ]
+  },
+  {
+    "day": 171,
+    "date_mmdd": "06-20",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "에스더",
+        "chapter_start": 1,
+        "chapter_end": 4
+      },
+      {
+        "book": "시편",
+        "chapter_start": 16,
+        "chapter_end": 16
+      }
+    ]
+  },
+  {
+    "day": 172,
+    "date_mmdd": "06-21",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "에스더",
+        "chapter_start": 5,
+        "chapter_end": 7
+      },
+      {
+        "book": "시편",
+        "chapter_start": 17,
+        "chapter_end": 17
+      }
+    ]
+  },
+  {
+    "day": 173,
+    "date_mmdd": "06-22",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "에스더",
+        "chapter_start": 8,
+        "chapter_end": 10
+      },
+      {
+        "book": "시편",
+        "chapter_start": 18,
+        "chapter_end": 18
+      }
+    ]
+  },
+  {
+    "day": 174,
+    "date_mmdd": "06-23",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "욥기",
+        "chapter_start": 1,
+        "chapter_end": 5
+      },
+      {
+        "book": "시편",
+        "chapter_start": 19,
+        "chapter_end": 19
+      }
+    ]
+  },
+  {
+    "day": 175,
+    "date_mmdd": "06-24",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "욥기",
+        "chapter_start": 6,
+        "chapter_end": 10
+      },
+      {
+        "book": "시편",
+        "chapter_start": 20,
+        "chapter_end": 20
+      }
+    ]
+  },
+  {
+    "day": 176,
+    "date_mmdd": "06-25",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "욥기",
+        "chapter_start": 11,
+        "chapter_end": 14
+      },
+      {
+        "book": "시편",
+        "chapter_start": 21,
+        "chapter_end": 21
+      }
+    ]
+  },
+  {
+    "day": 177,
+    "date_mmdd": "06-26",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "욥기",
+        "chapter_start": 15,
+        "chapter_end": 18
+      },
+      {
+        "book": "시편",
+        "chapter_start": 22,
+        "chapter_end": 22
+      }
+    ]
+  },
+  {
+    "day": 178,
+    "date_mmdd": "06-27",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "욥기",
+        "chapter_start": 19,
+        "chapter_end": 22
+      },
+      {
+        "book": "시편",
+        "chapter_start": 23,
+        "chapter_end": 23
+      }
+    ]
+  },
+  {
+    "day": 179,
+    "date_mmdd": "06-28",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "욥기",
+        "chapter_start": 23,
+        "chapter_end": 26
+      },
+      {
+        "book": "시편",
+        "chapter_start": 24,
+        "chapter_end": 24
+      }
+    ]
+  },
+  {
+    "day": 180,
+    "date_mmdd": "06-29",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "욥기",
+        "chapter_start": 27,
+        "chapter_end": 30
+      },
+      {
+        "book": "시편",
+        "chapter_start": 25,
+        "chapter_end": 25
+      }
+    ]
+  },
+  {
+    "day": 181,
+    "date_mmdd": "06-30",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "욥기",
+        "chapter_start": 31,
+        "chapter_end": 34
+      },
+      {
+        "book": "시편",
+        "chapter_start": 26,
+        "chapter_end": 26
+      }
+    ]
+  },
+  {
+    "day": 182,
+    "date_mmdd": "07-01",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "욥기",
+        "chapter_start": 35,
+        "chapter_end": 38
+      },
+      {
+        "book": "시편",
+        "chapter_start": 27,
+        "chapter_end": 27
+      }
+    ]
+  },
+  {
+    "day": 183,
+    "date_mmdd": "07-02",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "욥기",
+        "chapter_start": 39,
+        "chapter_end": 42
+      },
+      {
+        "book": "시편",
+        "chapter_start": 28,
+        "chapter_end": 28
+      }
+    ]
+  },
+  {
+    "day": 184,
+    "date_mmdd": "07-03",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "잠언",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 29,
+        "chapter_end": 29
+      }
+    ]
+  },
+  {
+    "day": 185,
+    "date_mmdd": "07-04",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "잠언",
+        "chapter_start": 4,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 30,
+        "chapter_end": 30
+      }
+    ]
+  },
+  {
+    "day": 186,
+    "date_mmdd": "07-05",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "잠언",
+        "chapter_start": 7,
+        "chapter_end": 9
+      },
+      {
+        "book": "시편",
+        "chapter_start": 31,
+        "chapter_end": 31
+      }
+    ]
+  },
+  {
+    "day": 187,
+    "date_mmdd": "07-06",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "잠언",
+        "chapter_start": 10,
+        "chapter_end": 12
+      },
+      {
+        "book": "시편",
+        "chapter_start": 32,
+        "chapter_end": 32
+      }
+    ]
+  },
+  {
+    "day": 188,
+    "date_mmdd": "07-07",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "잠언",
+        "chapter_start": 13,
+        "chapter_end": 15
+      },
+      {
+        "book": "시편",
+        "chapter_start": 33,
+        "chapter_end": 33
+      }
+    ]
+  },
+  {
+    "day": 189,
+    "date_mmdd": "07-08",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "잠언",
+        "chapter_start": 16,
+        "chapter_end": 18
+      },
+      {
+        "book": "시편",
+        "chapter_start": 34,
+        "chapter_end": 34
+      }
+    ]
+  },
+  {
+    "day": 190,
+    "date_mmdd": "07-09",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "잠언",
+        "chapter_start": 19,
+        "chapter_end": 21
+      },
+      {
+        "book": "시편",
+        "chapter_start": 35,
+        "chapter_end": 35
+      }
+    ]
+  },
+  {
+    "day": 191,
+    "date_mmdd": "07-10",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "잠언",
+        "chapter_start": 22,
+        "chapter_end": 24
+      },
+      {
+        "book": "시편",
+        "chapter_start": 36,
+        "chapter_end": 36
+      }
+    ]
+  },
+  {
+    "day": 192,
+    "date_mmdd": "07-11",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "잠언",
+        "chapter_start": 25,
+        "chapter_end": 27
+      },
+      {
+        "book": "시편",
+        "chapter_start": 37,
+        "chapter_end": 37
+      }
+    ]
+  },
+  {
+    "day": 193,
+    "date_mmdd": "07-12",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "잠언",
+        "chapter_start": 28,
+        "chapter_end": 29
+      },
+      {
+        "book": "시편",
+        "chapter_start": 38,
+        "chapter_end": 38
+      }
+    ]
+  },
+  {
+    "day": 194,
+    "date_mmdd": "07-13",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "잠언",
+        "chapter_start": 30,
+        "chapter_end": 31
+      },
+      {
+        "book": "시편",
+        "chapter_start": 39,
+        "chapter_end": 39
+      }
+    ]
+  },
+  {
+    "day": 195,
+    "date_mmdd": "07-14",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "전도서",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 40,
+        "chapter_end": 40
+      }
+    ]
+  },
+  {
+    "day": 196,
+    "date_mmdd": "07-15",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "전도서",
+        "chapter_start": 4,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 41,
+        "chapter_end": 41
+      }
+    ]
+  },
+  {
+    "day": 197,
+    "date_mmdd": "07-16",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "전도서",
+        "chapter_start": 7,
+        "chapter_end": 9
+      },
+      {
+        "book": "시편",
+        "chapter_start": 42,
+        "chapter_end": 42
+      }
+    ]
+  },
+  {
+    "day": 198,
+    "date_mmdd": "07-17",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "전도서",
+        "chapter_start": 10,
+        "chapter_end": 12
+      },
+      {
+        "book": "시편",
+        "chapter_start": 43,
+        "chapter_end": 43
+      }
+    ]
+  },
+  {
+    "day": 199,
+    "date_mmdd": "07-18",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "아가",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 44,
+        "chapter_end": 44
+      }
+    ]
+  },
+  {
+    "day": 200,
+    "date_mmdd": "07-19",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "아가",
+        "chapter_start": 4,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 45,
+        "chapter_end": 45
+      }
+    ]
+  },
+  {
+    "day": 201,
+    "date_mmdd": "07-20",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "아가",
+        "chapter_start": 7,
+        "chapter_end": 8
+      },
+      {
+        "book": "시편",
+        "chapter_start": 46,
+        "chapter_end": 46
+      }
+    ]
+  },
+  {
+    "day": 202,
+    "date_mmdd": "07-21",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "이사야",
+        "chapter_start": 1,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 47,
+        "chapter_end": 47
+      }
+    ]
+  },
+  {
+    "day": 203,
+    "date_mmdd": "07-22",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "이사야",
+        "chapter_start": 7,
+        "chapter_end": 12
+      },
+      {
+        "book": "시편",
+        "chapter_start": 48,
+        "chapter_end": 48
+      }
+    ]
+  },
+  {
+    "day": 204,
+    "date_mmdd": "07-23",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "이사야",
+        "chapter_start": 13,
+        "chapter_end": 18
+      },
+      {
+        "book": "시편",
+        "chapter_start": 49,
+        "chapter_end": 49
+      }
+    ]
+  },
+  {
+    "day": 205,
+    "date_mmdd": "07-24",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "이사야",
+        "chapter_start": 19,
+        "chapter_end": 24
+      },
+      {
+        "book": "시편",
+        "chapter_start": 50,
+        "chapter_end": 50
+      }
+    ]
+  },
+  {
+    "day": 206,
+    "date_mmdd": "07-25",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "이사야",
+        "chapter_start": 25,
+        "chapter_end": 30
+      },
+      {
+        "book": "시편",
+        "chapter_start": 51,
+        "chapter_end": 51
+      }
+    ]
+  },
+  {
+    "day": 207,
+    "date_mmdd": "07-26",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "이사야",
+        "chapter_start": 31,
+        "chapter_end": 36
+      },
+      {
+        "book": "시편",
+        "chapter_start": 52,
+        "chapter_end": 52
+      }
+    ]
+  },
+  {
+    "day": 208,
+    "date_mmdd": "07-27",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "이사야",
+        "chapter_start": 37,
+        "chapter_end": 42
+      },
+      {
+        "book": "시편",
+        "chapter_start": 53,
+        "chapter_end": 53
+      }
+    ]
+  },
+  {
+    "day": 209,
+    "date_mmdd": "07-28",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "이사야",
+        "chapter_start": 43,
+        "chapter_end": 48
+      },
+      {
+        "book": "시편",
+        "chapter_start": 54,
+        "chapter_end": 54
+      }
+    ]
+  },
+  {
+    "day": 210,
+    "date_mmdd": "07-29",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "이사야",
+        "chapter_start": 49,
+        "chapter_end": 54
+      },
+      {
+        "book": "시편",
+        "chapter_start": 55,
+        "chapter_end": 55
+      }
+    ]
+  },
+  {
+    "day": 211,
+    "date_mmdd": "07-30",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "이사야",
+        "chapter_start": 55,
+        "chapter_end": 60
+      },
+      {
+        "book": "시편",
+        "chapter_start": 56,
+        "chapter_end": 56
+      }
+    ]
+  },
+  {
+    "day": 212,
+    "date_mmdd": "07-31",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "이사야",
+        "chapter_start": 61,
+        "chapter_end": 66
+      },
+      {
+        "book": "시편",
+        "chapter_start": 57,
+        "chapter_end": 57
+      }
+    ]
+  },
+  {
+    "day": 213,
+    "date_mmdd": "08-01",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "예레미야",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 58,
+        "chapter_end": 58
+      }
+    ]
+  },
+  {
+    "day": 214,
+    "date_mmdd": "08-02",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "예레미야",
+        "chapter_start": 4,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 59,
+        "chapter_end": 59
+      }
+    ]
+  },
+  {
+    "day": 215,
+    "date_mmdd": "08-03",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "예레미야",
+        "chapter_start": 7,
+        "chapter_end": 9
+      },
+      {
+        "book": "시편",
+        "chapter_start": 60,
+        "chapter_end": 60
+      }
+    ]
+  },
+  {
+    "day": 216,
+    "date_mmdd": "08-04",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "예레미야",
+        "chapter_start": 10,
+        "chapter_end": 12
+      },
+      {
+        "book": "시편",
+        "chapter_start": 61,
+        "chapter_end": 61
+      }
+    ]
+  },
+  {
+    "day": 217,
+    "date_mmdd": "08-05",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "예레미야",
+        "chapter_start": 13,
+        "chapter_end": 15
+      },
+      {
+        "book": "시편",
+        "chapter_start": 62,
+        "chapter_end": 62
+      }
+    ]
+  },
+  {
+    "day": 218,
+    "date_mmdd": "08-06",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "예레미야",
+        "chapter_start": 16,
+        "chapter_end": 18
+      },
+      {
+        "book": "시편",
+        "chapter_start": 63,
+        "chapter_end": 63
+      }
+    ]
+  },
+  {
+    "day": 219,
+    "date_mmdd": "08-07",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "예레미야",
+        "chapter_start": 19,
+        "chapter_end": 21
+      },
+      {
+        "book": "시편",
+        "chapter_start": 64,
+        "chapter_end": 64
+      }
+    ]
+  },
+  {
+    "day": 220,
+    "date_mmdd": "08-08",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "예레미야",
+        "chapter_start": 22,
+        "chapter_end": 24
+      },
+      {
+        "book": "시편",
+        "chapter_start": 65,
+        "chapter_end": 65
+      }
+    ]
+  },
+  {
+    "day": 221,
+    "date_mmdd": "08-09",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "예레미야",
+        "chapter_start": 25,
+        "chapter_end": 26
+      },
+      {
+        "book": "시편",
+        "chapter_start": 66,
+        "chapter_end": 66
+      }
+    ]
+  },
+  {
+    "day": 222,
+    "date_mmdd": "08-10",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "예레미야",
+        "chapter_start": 27,
+        "chapter_end": 28
+      },
+      {
+        "book": "시편",
+        "chapter_start": 67,
+        "chapter_end": 67
+      }
+    ]
+  },
+  {
+    "day": 223,
+    "date_mmdd": "08-11",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "예레미야",
+        "chapter_start": 29,
+        "chapter_end": 30
+      },
+      {
+        "book": "시편",
+        "chapter_start": 68,
+        "chapter_end": 68
+      }
+    ]
+  },
+  {
+    "day": 224,
+    "date_mmdd": "08-12",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "예레미야",
+        "chapter_start": 31,
+        "chapter_end": 32
+      },
+      {
+        "book": "시편",
+        "chapter_start": 69,
+        "chapter_end": 69
+      }
+    ]
+  },
+  {
+    "day": 225,
+    "date_mmdd": "08-13",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "예레미야",
+        "chapter_start": 33,
+        "chapter_end": 34
+      },
+      {
+        "book": "시편",
+        "chapter_start": 70,
+        "chapter_end": 70
+      }
+    ]
+  },
+  {
+    "day": 226,
+    "date_mmdd": "08-14",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "예레미야",
+        "chapter_start": 35,
+        "chapter_end": 36
+      },
+      {
+        "book": "시편",
+        "chapter_start": 71,
+        "chapter_end": 71
+      }
+    ]
+  },
+  {
+    "day": 227,
+    "date_mmdd": "08-15",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "예레미야",
+        "chapter_start": 37,
+        "chapter_end": 38
+      },
+      {
+        "book": "시편",
+        "chapter_start": 72,
+        "chapter_end": 72
+      }
+    ]
+  },
+  {
+    "day": 228,
+    "date_mmdd": "08-16",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "예레미야",
+        "chapter_start": 39,
+        "chapter_end": 40
+      },
+      {
+        "book": "시편",
+        "chapter_start": 73,
+        "chapter_end": 73
+      }
+    ]
+  },
+  {
+    "day": 229,
+    "date_mmdd": "08-17",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "예레미야",
+        "chapter_start": 41,
+        "chapter_end": 42
+      },
+      {
+        "book": "시편",
+        "chapter_start": 74,
+        "chapter_end": 74
+      }
+    ]
+  },
+  {
+    "day": 230,
+    "date_mmdd": "08-18",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "예레미야",
+        "chapter_start": 43,
+        "chapter_end": 44
+      },
+      {
+        "book": "시편",
+        "chapter_start": 75,
+        "chapter_end": 75
+      }
+    ]
+  },
+  {
+    "day": 231,
+    "date_mmdd": "08-19",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "예레미야",
+        "chapter_start": 45,
+        "chapter_end": 46
+      },
+      {
+        "book": "시편",
+        "chapter_start": 76,
+        "chapter_end": 76
+      }
+    ]
+  },
+  {
+    "day": 232,
+    "date_mmdd": "08-20",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "예레미야",
+        "chapter_start": 47,
+        "chapter_end": 48
+      },
+      {
+        "book": "시편",
+        "chapter_start": 77,
+        "chapter_end": 77
+      }
+    ]
+  },
+  {
+    "day": 233,
+    "date_mmdd": "08-21",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "예레미야",
+        "chapter_start": 49,
+        "chapter_end": 50
+      },
+      {
+        "book": "시편",
+        "chapter_start": 78,
+        "chapter_end": 78
+      }
+    ]
+  },
+  {
+    "day": 234,
+    "date_mmdd": "08-22",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "예레미야",
+        "chapter_start": 51,
+        "chapter_end": 52
+      },
+      {
+        "book": "시편",
+        "chapter_start": 79,
+        "chapter_end": 79
+      }
+    ]
+  },
+  {
+    "day": 235,
+    "date_mmdd": "08-23",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "예레미야애가",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 80,
+        "chapter_end": 80
+      }
+    ]
+  },
+  {
+    "day": 236,
+    "date_mmdd": "08-24",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "예레미야애가",
+        "chapter_start": 4,
+        "chapter_end": 5
+      },
+      {
+        "book": "시편",
+        "chapter_start": 81,
+        "chapter_end": 81
+      }
+    ]
+  },
+  {
+    "day": 237,
+    "date_mmdd": "08-25",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "에스겔",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 82,
+        "chapter_end": 82
+      }
+    ]
+  },
+  {
+    "day": 238,
+    "date_mmdd": "08-26",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "에스겔",
+        "chapter_start": 4,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 83,
+        "chapter_end": 83
+      }
+    ]
+  },
+  {
+    "day": 239,
+    "date_mmdd": "08-27",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "에스겔",
+        "chapter_start": 7,
+        "chapter_end": 9
+      },
+      {
+        "book": "시편",
+        "chapter_start": 84,
+        "chapter_end": 84
+      }
+    ]
+  },
+  {
+    "day": 240,
+    "date_mmdd": "08-28",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "에스겔",
+        "chapter_start": 10,
+        "chapter_end": 12
+      },
+      {
+        "book": "시편",
+        "chapter_start": 85,
+        "chapter_end": 85
+      }
+    ]
+  },
+  {
+    "day": 241,
+    "date_mmdd": "08-29",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "에스겔",
+        "chapter_start": 13,
+        "chapter_end": 15
+      },
+      {
+        "book": "시편",
+        "chapter_start": 86,
+        "chapter_end": 86
+      }
+    ]
+  },
+  {
+    "day": 242,
+    "date_mmdd": "08-30",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "에스겔",
+        "chapter_start": 16,
+        "chapter_end": 18
+      },
+      {
+        "book": "시편",
+        "chapter_start": 87,
+        "chapter_end": 87
+      }
+    ]
+  },
+  {
+    "day": 243,
+    "date_mmdd": "08-31",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "에스겔",
+        "chapter_start": 19,
+        "chapter_end": 21
+      },
+      {
+        "book": "시편",
+        "chapter_start": 88,
+        "chapter_end": 88
+      }
+    ]
+  },
+  {
+    "day": 244,
+    "date_mmdd": "09-01",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "에스겔",
+        "chapter_start": 22,
+        "chapter_end": 24
+      },
+      {
+        "book": "시편",
+        "chapter_start": 89,
+        "chapter_end": 89
+      }
+    ]
+  },
+  {
+    "day": 245,
+    "date_mmdd": "09-02",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "에스겔",
+        "chapter_start": 25,
+        "chapter_end": 27
+      },
+      {
+        "book": "시편",
+        "chapter_start": 90,
+        "chapter_end": 90
+      }
+    ]
+  },
+  {
+    "day": 246,
+    "date_mmdd": "09-03",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "에스겔",
+        "chapter_start": 28,
+        "chapter_end": 30
+      },
+      {
+        "book": "시편",
+        "chapter_start": 91,
+        "chapter_end": 91
+      }
+    ]
+  },
+  {
+    "day": 247,
+    "date_mmdd": "09-04",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "에스겔",
+        "chapter_start": 31,
+        "chapter_end": 33
+      },
+      {
+        "book": "시편",
+        "chapter_start": 92,
+        "chapter_end": 92
+      }
+    ]
+  },
+  {
+    "day": 248,
+    "date_mmdd": "09-05",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "에스겔",
+        "chapter_start": 34,
+        "chapter_end": 36
+      },
+      {
+        "book": "시편",
+        "chapter_start": 93,
+        "chapter_end": 93
+      }
+    ]
+  },
+  {
+    "day": 249,
+    "date_mmdd": "09-06",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "에스겔",
+        "chapter_start": 37,
+        "chapter_end": 38
+      },
+      {
+        "book": "시편",
+        "chapter_start": 94,
+        "chapter_end": 94
+      }
+    ]
+  },
+  {
+    "day": 250,
+    "date_mmdd": "09-07",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "에스겔",
+        "chapter_start": 39,
+        "chapter_end": 40
+      },
+      {
+        "book": "시편",
+        "chapter_start": 95,
+        "chapter_end": 95
+      }
+    ]
+  },
+  {
+    "day": 251,
+    "date_mmdd": "09-08",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "에스겔",
+        "chapter_start": 41,
+        "chapter_end": 42
+      },
+      {
+        "book": "시편",
+        "chapter_start": 96,
+        "chapter_end": 96
+      }
+    ]
+  },
+  {
+    "day": 252,
+    "date_mmdd": "09-09",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "에스겔",
+        "chapter_start": 43,
+        "chapter_end": 44
+      },
+      {
+        "book": "시편",
+        "chapter_start": 97,
+        "chapter_end": 97
+      }
+    ]
+  },
+  {
+    "day": 253,
+    "date_mmdd": "09-10",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "에스겔",
+        "chapter_start": 45,
+        "chapter_end": 46
+      },
+      {
+        "book": "시편",
+        "chapter_start": 98,
+        "chapter_end": 98
+      }
+    ]
+  },
+  {
+    "day": 254,
+    "date_mmdd": "09-11",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "에스겔",
+        "chapter_start": 47,
+        "chapter_end": 48
+      },
+      {
+        "book": "시편",
+        "chapter_start": 99,
+        "chapter_end": 99
+      }
+    ]
+  },
+  {
+    "day": 255,
+    "date_mmdd": "09-12",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "다니엘",
+        "chapter_start": 1,
+        "chapter_end": 2
+      },
+      {
+        "book": "시편",
+        "chapter_start": 100,
+        "chapter_end": 100
+      }
+    ]
+  },
+  {
+    "day": 256,
+    "date_mmdd": "09-13",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "다니엘",
+        "chapter_start": 3,
+        "chapter_end": 4
+      },
+      {
+        "book": "시편",
+        "chapter_start": 101,
+        "chapter_end": 101
+      }
+    ]
+  },
+  {
+    "day": 257,
+    "date_mmdd": "09-14",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "다니엘",
+        "chapter_start": 5,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 102,
+        "chapter_end": 102
+      }
+    ]
+  },
+  {
+    "day": 258,
+    "date_mmdd": "09-15",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "다니엘",
+        "chapter_start": 7,
+        "chapter_end": 8
+      },
+      {
+        "book": "시편",
+        "chapter_start": 103,
+        "chapter_end": 103
+      }
+    ]
+  },
+  {
+    "day": 259,
+    "date_mmdd": "09-16",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "다니엘",
+        "chapter_start": 9,
+        "chapter_end": 10
+      },
+      {
+        "book": "시편",
+        "chapter_start": 104,
+        "chapter_end": 104
+      }
+    ]
+  },
+  {
+    "day": 260,
+    "date_mmdd": "09-17",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "다니엘",
+        "chapter_start": 11,
+        "chapter_end": 12
+      },
+      {
+        "book": "시편",
+        "chapter_start": 105,
+        "chapter_end": 105
+      }
+    ]
+  },
+  {
+    "day": 261,
+    "date_mmdd": "09-18",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "호세아",
+        "chapter_start": 1,
+        "chapter_end": 5
+      },
+      {
+        "book": "시편",
+        "chapter_start": 106,
+        "chapter_end": 106
+      }
+    ]
+  },
+  {
+    "day": 262,
+    "date_mmdd": "09-19",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "호세아",
+        "chapter_start": 6,
+        "chapter_end": 10
+      },
+      {
+        "book": "시편",
+        "chapter_start": 107,
+        "chapter_end": 107
+      }
+    ]
+  },
+  {
+    "day": 263,
+    "date_mmdd": "09-20",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "호세아",
+        "chapter_start": 11,
+        "chapter_end": 14
+      },
+      {
+        "book": "시편",
+        "chapter_start": 108,
+        "chapter_end": 108
+      }
+    ]
+  },
+  {
+    "day": 264,
+    "date_mmdd": "09-21",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "요엘",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 109,
+        "chapter_end": 109
+      }
+    ]
+  },
+  {
+    "day": 265,
+    "date_mmdd": "09-22",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "아모스",
+        "chapter_start": 1,
+        "chapter_end": 5
+      },
+      {
+        "book": "시편",
+        "chapter_start": 110,
+        "chapter_end": 110
+      }
+    ]
+  },
+  {
+    "day": 266,
+    "date_mmdd": "09-23",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "아모스",
+        "chapter_start": 6,
+        "chapter_end": 9
+      },
+      {
+        "book": "시편",
+        "chapter_start": 111,
+        "chapter_end": 111
+      }
+    ]
+  },
+  {
+    "day": 267,
+    "date_mmdd": "09-24",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "오바댜",
+        "chapter_start": 1,
+        "chapter_end": 1
+      },
+      {
+        "book": "요나",
+        "chapter_start": 1,
+        "chapter_end": 4
+      },
+      {
+        "book": "시편",
+        "chapter_start": 112,
+        "chapter_end": 112
+      }
+    ]
+  },
+  {
+    "day": 268,
+    "date_mmdd": "09-25",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "미가",
+        "chapter_start": 1,
+        "chapter_end": 4
+      },
+      {
+        "book": "시편",
+        "chapter_start": 113,
+        "chapter_end": 113
+      }
+    ]
+  },
+  {
+    "day": 269,
+    "date_mmdd": "09-26",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "미가",
+        "chapter_start": 5,
+        "chapter_end": 7
+      },
+      {
+        "book": "시편",
+        "chapter_start": 114,
+        "chapter_end": 114
+      }
+    ]
+  },
+  {
+    "day": 270,
+    "date_mmdd": "09-27",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "나훔",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 115,
+        "chapter_end": 115
+      }
+    ]
+  },
+  {
+    "day": 271,
+    "date_mmdd": "09-28",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "하박국",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 116,
+        "chapter_end": 116
+      }
+    ]
+  },
+  {
+    "day": 272,
+    "date_mmdd": "09-29",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "스바냐",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 117,
+        "chapter_end": 117
+      }
+    ]
+  },
+  {
+    "day": 273,
+    "date_mmdd": "09-30",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "학개",
+        "chapter_start": 1,
+        "chapter_end": 2
+      },
+      {
+        "book": "스가랴",
+        "chapter_start": 1,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 118,
+        "chapter_end": 118
+      }
+    ]
+  },
+  {
+    "day": 274,
+    "date_mmdd": "10-01",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "스가랴",
+        "chapter_start": 7,
+        "chapter_end": 14
+      },
+      {
+        "book": "시편",
+        "chapter_start": 119,
+        "chapter_end": 119,
+        "verse_start": 1,
+        "verse_end": 32
+      }
+    ]
+  },
+  {
+    "day": 275,
+    "date_mmdd": "10-02",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "말라기",
+        "chapter_start": 1,
+        "chapter_end": 2
+      },
+      {
+        "book": "시편",
+        "chapter_start": 119,
+        "chapter_end": 119,
+        "verse_start": 33,
+        "verse_end": 64
+      }
+    ]
+  },
+  {
+    "day": 276,
+    "date_mmdd": "10-03",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "말라기",
+        "chapter_start": 3,
+        "chapter_end": 4
+      },
+      {
+        "book": "시편",
+        "chapter_start": 119,
+        "chapter_end": 119,
+        "verse_start": 65,
+        "verse_end": 96
+      }
+    ]
+  },
+  {
+    "day": 277,
+    "date_mmdd": "10-04",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "마태복음",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 119,
+        "chapter_end": 119,
+        "verse_start": 97,
+        "verse_end": 128
+      }
+    ]
+  },
+  {
+    "day": 278,
+    "date_mmdd": "10-05",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "마태복음",
+        "chapter_start": 4,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 119,
+        "chapter_end": 119,
+        "verse_start": 129,
+        "verse_end": 152
+      }
+    ]
+  },
+  {
+    "day": 279,
+    "date_mmdd": "10-06",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "마태복음",
+        "chapter_start": 7,
+        "chapter_end": 9
+      },
+      {
+        "book": "시편",
+        "chapter_start": 119,
+        "chapter_end": 119,
+        "verse_start": 153,
+        "verse_end": 176
+      }
+    ]
+  },
+  {
+    "day": 280,
+    "date_mmdd": "10-07",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "마태복음",
+        "chapter_start": 10,
+        "chapter_end": 12
+      },
+      {
+        "book": "시편",
+        "chapter_start": 120,
+        "chapter_end": 120
+      }
+    ]
+  },
+  {
+    "day": 281,
+    "date_mmdd": "10-08",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "마태복음",
+        "chapter_start": 13,
+        "chapter_end": 15
+      },
+      {
+        "book": "시편",
+        "chapter_start": 121,
+        "chapter_end": 121
+      }
+    ]
+  },
+  {
+    "day": 282,
+    "date_mmdd": "10-09",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "마태복음",
+        "chapter_start": 16,
+        "chapter_end": 18
+      },
+      {
+        "book": "시편",
+        "chapter_start": 122,
+        "chapter_end": 122
+      }
+    ]
+  },
+  {
+    "day": 283,
+    "date_mmdd": "10-10",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "마태복음",
+        "chapter_start": 19,
+        "chapter_end": 20
+      },
+      {
+        "book": "시편",
+        "chapter_start": 123,
+        "chapter_end": 123
+      }
+    ]
+  },
+  {
+    "day": 284,
+    "date_mmdd": "10-11",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "마태복음",
+        "chapter_start": 21,
+        "chapter_end": 22
+      },
+      {
+        "book": "시편",
+        "chapter_start": 124,
+        "chapter_end": 124
+      }
+    ]
+  },
+  {
+    "day": 285,
+    "date_mmdd": "10-12",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "마태복음",
+        "chapter_start": 23,
+        "chapter_end": 24
+      },
+      {
+        "book": "시편",
+        "chapter_start": 125,
+        "chapter_end": 125
+      }
+    ]
+  },
+  {
+    "day": 286,
+    "date_mmdd": "10-13",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "마태복음",
+        "chapter_start": 25,
+        "chapter_end": 26
+      },
+      {
+        "book": "시편",
+        "chapter_start": 126,
+        "chapter_end": 126
+      }
+    ]
+  },
+  {
+    "day": 287,
+    "date_mmdd": "10-14",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "마태복음",
+        "chapter_start": 27,
+        "chapter_end": 28
+      },
+      {
+        "book": "시편",
+        "chapter_start": 127,
+        "chapter_end": 127
+      }
+    ]
+  },
+  {
+    "day": 288,
+    "date_mmdd": "10-15",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "마가복음",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 128,
+        "chapter_end": 128
+      }
+    ]
+  },
+  {
+    "day": 289,
+    "date_mmdd": "10-16",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "마가복음",
+        "chapter_start": 4,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 129,
+        "chapter_end": 129
+      }
+    ]
+  },
+  {
+    "day": 290,
+    "date_mmdd": "10-17",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "마가복음",
+        "chapter_start": 7,
+        "chapter_end": 9
+      },
+      {
+        "book": "시편",
+        "chapter_start": 130,
+        "chapter_end": 130
+      }
+    ]
+  },
+  {
+    "day": 291,
+    "date_mmdd": "10-18",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "마가복음",
+        "chapter_start": 10,
+        "chapter_end": 12
+      },
+      {
+        "book": "시편",
+        "chapter_start": 131,
+        "chapter_end": 131
+      }
+    ]
+  },
+  {
+    "day": 292,
+    "date_mmdd": "10-19",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "마가복음",
+        "chapter_start": 13,
+        "chapter_end": 14
+      },
+      {
+        "book": "시편",
+        "chapter_start": 132,
+        "chapter_end": 132
+      }
+    ]
+  },
+  {
+    "day": 293,
+    "date_mmdd": "10-20",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "마가복음",
+        "chapter_start": 15,
+        "chapter_end": 16
+      },
+      {
+        "book": "시편",
+        "chapter_start": 133,
+        "chapter_end": 133
+      }
+    ]
+  },
+  {
+    "day": 294,
+    "date_mmdd": "10-21",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "누가복음",
+        "chapter_start": 1,
+        "chapter_end": 2
+      },
+      {
+        "book": "시편",
+        "chapter_start": 134,
+        "chapter_end": 134
+      }
+    ]
+  },
+  {
+    "day": 295,
+    "date_mmdd": "10-22",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "누가복음",
+        "chapter_start": 3,
+        "chapter_end": 4
+      },
+      {
+        "book": "시편",
+        "chapter_start": 135,
+        "chapter_end": 135
+      }
+    ]
+  },
+  {
+    "day": 296,
+    "date_mmdd": "10-23",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "누가복음",
+        "chapter_start": 5,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 136,
+        "chapter_end": 136
+      }
+    ]
+  },
+  {
+    "day": 297,
+    "date_mmdd": "10-24",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "누가복음",
+        "chapter_start": 7,
+        "chapter_end": 8
+      },
+      {
+        "book": "시편",
+        "chapter_start": 137,
+        "chapter_end": 137
+      }
+    ]
+  },
+  {
+    "day": 298,
+    "date_mmdd": "10-25",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "누가복음",
+        "chapter_start": 9,
+        "chapter_end": 10
+      },
+      {
+        "book": "시편",
+        "chapter_start": 138,
+        "chapter_end": 138
+      }
+    ]
+  },
+  {
+    "day": 299,
+    "date_mmdd": "10-26",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "누가복음",
+        "chapter_start": 11,
+        "chapter_end": 12
+      },
+      {
+        "book": "시편",
+        "chapter_start": 139,
+        "chapter_end": 139
+      }
+    ]
+  },
+  {
+    "day": 300,
+    "date_mmdd": "10-27",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "누가복음",
+        "chapter_start": 13,
+        "chapter_end": 14
+      },
+      {
+        "book": "시편",
+        "chapter_start": 140,
+        "chapter_end": 140
+      }
+    ]
+  },
+  {
+    "day": 301,
+    "date_mmdd": "10-28",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "누가복음",
+        "chapter_start": 15,
+        "chapter_end": 16
+      },
+      {
+        "book": "시편",
+        "chapter_start": 141,
+        "chapter_end": 141
+      }
+    ]
+  },
+  {
+    "day": 302,
+    "date_mmdd": "10-29",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "누가복음",
+        "chapter_start": 17,
+        "chapter_end": 18
+      },
+      {
+        "book": "시편",
+        "chapter_start": 142,
+        "chapter_end": 142
+      }
+    ]
+  },
+  {
+    "day": 303,
+    "date_mmdd": "10-30",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "누가복음",
+        "chapter_start": 19,
+        "chapter_end": 20
+      },
+      {
+        "book": "시편",
+        "chapter_start": 143,
+        "chapter_end": 143
+      }
+    ]
+  },
+  {
+    "day": 304,
+    "date_mmdd": "10-31",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "누가복음",
+        "chapter_start": 21,
+        "chapter_end": 22
+      },
+      {
+        "book": "시편",
+        "chapter_start": 144,
+        "chapter_end": 144
+      }
+    ]
+  },
+  {
+    "day": 305,
+    "date_mmdd": "11-01",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "누가복음",
+        "chapter_start": 23,
+        "chapter_end": 24
+      },
+      {
+        "book": "시편",
+        "chapter_start": 145,
+        "chapter_end": 145
+      }
+    ]
+  },
+  {
+    "day": 306,
+    "date_mmdd": "11-02",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "요한복음",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 146,
+        "chapter_end": 146
+      }
+    ]
+  },
+  {
+    "day": 307,
+    "date_mmdd": "11-03",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "요한복음",
+        "chapter_start": 4,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 147,
+        "chapter_end": 147
+      }
+    ]
+  },
+  {
+    "day": 308,
+    "date_mmdd": "11-04",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "요한복음",
+        "chapter_start": 7,
+        "chapter_end": 9
+      },
+      {
+        "book": "시편",
+        "chapter_start": 148,
+        "chapter_end": 148
+      }
+    ]
+  },
+  {
+    "day": 309,
+    "date_mmdd": "11-05",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "요한복음",
+        "chapter_start": 10,
+        "chapter_end": 11
+      },
+      {
+        "book": "시편",
+        "chapter_start": 149,
+        "chapter_end": 149
+      }
+    ]
+  },
+  {
+    "day": 310,
+    "date_mmdd": "11-06",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "요한복음",
+        "chapter_start": 12,
+        "chapter_end": 13
+      },
+      {
+        "book": "시편",
+        "chapter_start": 150,
+        "chapter_end": 150
+      }
+    ]
+  },
+  {
+    "day": 311,
+    "date_mmdd": "11-07",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "요한복음",
+        "chapter_start": 14,
+        "chapter_end": 15
+      },
+      {
+        "book": "시편",
+        "chapter_start": 1,
+        "chapter_end": 1
+      }
+    ]
+  },
+  {
+    "day": 312,
+    "date_mmdd": "11-08",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "요한복음",
+        "chapter_start": 16,
+        "chapter_end": 17
+      },
+      {
+        "book": "시편",
+        "chapter_start": 2,
+        "chapter_end": 2
+      }
+    ]
+  },
+  {
+    "day": 313,
+    "date_mmdd": "11-09",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "요한복음",
+        "chapter_start": 18,
+        "chapter_end": 19
+      },
+      {
+        "book": "시편",
+        "chapter_start": 3,
+        "chapter_end": 3
+      }
+    ]
+  },
+  {
+    "day": 314,
+    "date_mmdd": "11-10",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "요한복음",
+        "chapter_start": 20,
+        "chapter_end": 21
+      },
+      {
+        "book": "시편",
+        "chapter_start": 4,
+        "chapter_end": 4
+      }
+    ]
+  },
+  {
+    "day": 315,
+    "date_mmdd": "11-11",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "사도행전",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 5,
+        "chapter_end": 5
+      }
+    ]
+  },
+  {
+    "day": 316,
+    "date_mmdd": "11-12",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "사도행전",
+        "chapter_start": 4,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 6,
+        "chapter_end": 6
+      }
+    ]
+  },
+  {
+    "day": 317,
+    "date_mmdd": "11-13",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "사도행전",
+        "chapter_start": 7,
+        "chapter_end": 9
+      },
+      {
+        "book": "시편",
+        "chapter_start": 7,
+        "chapter_end": 7
+      }
+    ]
+  },
+  {
+    "day": 318,
+    "date_mmdd": "11-14",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "사도행전",
+        "chapter_start": 10,
+        "chapter_end": 12
+      },
+      {
+        "book": "시편",
+        "chapter_start": 8,
+        "chapter_end": 8
+      }
+    ]
+  },
+  {
+    "day": 319,
+    "date_mmdd": "11-15",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "사도행전",
+        "chapter_start": 13,
+        "chapter_end": 15
+      },
+      {
+        "book": "시편",
+        "chapter_start": 9,
+        "chapter_end": 9
+      }
+    ]
+  },
+  {
+    "day": 320,
+    "date_mmdd": "11-16",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "사도행전",
+        "chapter_start": 16,
+        "chapter_end": 18
+      },
+      {
+        "book": "시편",
+        "chapter_start": 10,
+        "chapter_end": 10
+      }
+    ]
+  },
+  {
+    "day": 321,
+    "date_mmdd": "11-17",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "사도행전",
+        "chapter_start": 19,
+        "chapter_end": 21
+      },
+      {
+        "book": "시편",
+        "chapter_start": 11,
+        "chapter_end": 11
+      }
+    ]
+  },
+  {
+    "day": 322,
+    "date_mmdd": "11-18",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "사도행전",
+        "chapter_start": 22,
+        "chapter_end": 24
+      },
+      {
+        "book": "시편",
+        "chapter_start": 12,
+        "chapter_end": 12
+      }
+    ]
+  },
+  {
+    "day": 323,
+    "date_mmdd": "11-19",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "사도행전",
+        "chapter_start": 25,
+        "chapter_end": 26
+      },
+      {
+        "book": "시편",
+        "chapter_start": 13,
+        "chapter_end": 13
+      }
+    ]
+  },
+  {
+    "day": 324,
+    "date_mmdd": "11-20",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "사도행전",
+        "chapter_start": 27,
+        "chapter_end": 28
+      },
+      {
+        "book": "시편",
+        "chapter_start": 14,
+        "chapter_end": 14
+      }
+    ]
+  },
+  {
+    "day": 325,
+    "date_mmdd": "11-21",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "로마서",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 15,
+        "chapter_end": 15
+      }
+    ]
+  },
+  {
+    "day": 326,
+    "date_mmdd": "11-22",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "로마서",
+        "chapter_start": 4,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 16,
+        "chapter_end": 16
+      }
+    ]
+  },
+  {
+    "day": 327,
+    "date_mmdd": "11-23",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "로마서",
+        "chapter_start": 7,
+        "chapter_end": 9
+      },
+      {
+        "book": "시편",
+        "chapter_start": 17,
+        "chapter_end": 17
+      }
+    ]
+  },
+  {
+    "day": 328,
+    "date_mmdd": "11-24",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "로마서",
+        "chapter_start": 10,
+        "chapter_end": 12
+      },
+      {
+        "book": "시편",
+        "chapter_start": 18,
+        "chapter_end": 18
+      }
+    ]
+  },
+  {
+    "day": 329,
+    "date_mmdd": "11-25",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "로마서",
+        "chapter_start": 13,
+        "chapter_end": 14
+      },
+      {
+        "book": "시편",
+        "chapter_start": 19,
+        "chapter_end": 19
+      }
+    ]
+  },
+  {
+    "day": 330,
+    "date_mmdd": "11-26",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "로마서",
+        "chapter_start": 15,
+        "chapter_end": 16
+      },
+      {
+        "book": "시편",
+        "chapter_start": 20,
+        "chapter_end": 20
+      }
+    ]
+  },
+  {
+    "day": 331,
+    "date_mmdd": "11-27",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "고린도전서",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 21,
+        "chapter_end": 21
+      }
+    ]
+  },
+  {
+    "day": 332,
+    "date_mmdd": "11-28",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "고린도전서",
+        "chapter_start": 4,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 22,
+        "chapter_end": 22
+      }
+    ]
+  },
+  {
+    "day": 333,
+    "date_mmdd": "11-29",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "고린도전서",
+        "chapter_start": 7,
+        "chapter_end": 9
+      },
+      {
+        "book": "시편",
+        "chapter_start": 23,
+        "chapter_end": 23
+      }
+    ]
+  },
+  {
+    "day": 334,
+    "date_mmdd": "11-30",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "고린도전서",
+        "chapter_start": 10,
+        "chapter_end": 12
+      },
+      {
+        "book": "시편",
+        "chapter_start": 24,
+        "chapter_end": 24
+      }
+    ]
+  },
+  {
+    "day": 335,
+    "date_mmdd": "12-01",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "고린도전서",
+        "chapter_start": 13,
+        "chapter_end": 14
+      },
+      {
+        "book": "시편",
+        "chapter_start": 25,
+        "chapter_end": 25
+      }
+    ]
+  },
+  {
+    "day": 336,
+    "date_mmdd": "12-02",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "고린도전서",
+        "chapter_start": 15,
+        "chapter_end": 16
+      },
+      {
+        "book": "시편",
+        "chapter_start": 26,
+        "chapter_end": 26
+      }
+    ]
+  },
+  {
+    "day": 337,
+    "date_mmdd": "12-03",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "고린도후서",
+        "chapter_start": 1,
+        "chapter_end": 7
+      },
+      {
+        "book": "시편",
+        "chapter_start": 27,
+        "chapter_end": 27
+      }
+    ]
+  },
+  {
+    "day": 338,
+    "date_mmdd": "12-04",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "고린도후서",
+        "chapter_start": 8,
+        "chapter_end": 13
+      },
+      {
+        "book": "시편",
+        "chapter_start": 28,
+        "chapter_end": 28
+      }
+    ]
+  },
+  {
+    "day": 339,
+    "date_mmdd": "12-05",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "갈라디아서",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 29,
+        "chapter_end": 29
+      }
+    ]
+  },
+  {
+    "day": 340,
+    "date_mmdd": "12-06",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "갈라디아서",
+        "chapter_start": 4,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 30,
+        "chapter_end": 30
+      }
+    ]
+  },
+  {
+    "day": 341,
+    "date_mmdd": "12-07",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "에베소서",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 31,
+        "chapter_end": 31
+      }
+    ]
+  },
+  {
+    "day": 342,
+    "date_mmdd": "12-08",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "에베소서",
+        "chapter_start": 4,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 32,
+        "chapter_end": 32
+      }
+    ]
+  },
+  {
+    "day": 343,
+    "date_mmdd": "12-09",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "빌립보서",
+        "chapter_start": 1,
+        "chapter_end": 4
+      },
+      {
+        "book": "시편",
+        "chapter_start": 33,
+        "chapter_end": 33
+      }
+    ]
+  },
+  {
+    "day": 344,
+    "date_mmdd": "12-10",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "골로새서",
+        "chapter_start": 1,
+        "chapter_end": 4
+      },
+      {
+        "book": "시편",
+        "chapter_start": 34,
+        "chapter_end": 34
+      }
+    ]
+  },
+  {
+    "day": 345,
+    "date_mmdd": "12-11",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "데살로니가전서",
+        "chapter_start": 1,
+        "chapter_end": 5
+      },
+      {
+        "book": "시편",
+        "chapter_start": 35,
+        "chapter_end": 35
+      }
+    ]
+  },
+  {
+    "day": 346,
+    "date_mmdd": "12-12",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "데살로니가후서",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "디모데전서",
+        "chapter_start": 1,
+        "chapter_end": 2
+      },
+      {
+        "book": "시편",
+        "chapter_start": 36,
+        "chapter_end": 36
+      }
+    ]
+  },
+  {
+    "day": 347,
+    "date_mmdd": "12-13",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "디모데전서",
+        "chapter_start": 3,
+        "chapter_end": 6
+      },
+      {
+        "book": "시편",
+        "chapter_start": 37,
+        "chapter_end": 37
+      }
+    ]
+  },
+  {
+    "day": 348,
+    "date_mmdd": "12-14",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "디모데후서",
+        "chapter_start": 1,
+        "chapter_end": 4
+      },
+      {
+        "book": "시편",
+        "chapter_start": 38,
+        "chapter_end": 38
+      }
+    ]
+  },
+  {
+    "day": 349,
+    "date_mmdd": "12-15",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "디도서",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "빌레몬서",
+        "chapter_start": 1,
+        "chapter_end": 1
+      },
+      {
+        "book": "시편",
+        "chapter_start": 39,
+        "chapter_end": 39
+      }
+    ]
+  },
+  {
+    "day": 350,
+    "date_mmdd": "12-16",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "히브리서",
+        "chapter_start": 1,
+        "chapter_end": 4
+      },
+      {
+        "book": "시편",
+        "chapter_start": 40,
+        "chapter_end": 40
+      }
+    ]
+  },
+  {
+    "day": 351,
+    "date_mmdd": "12-17",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "히브리서",
+        "chapter_start": 5,
+        "chapter_end": 7
+      },
+      {
+        "book": "시편",
+        "chapter_start": 41,
+        "chapter_end": 41
+      }
+    ]
+  },
+  {
+    "day": 352,
+    "date_mmdd": "12-18",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "히브리서",
+        "chapter_start": 8,
+        "chapter_end": 10
+      },
+      {
+        "book": "시편",
+        "chapter_start": 42,
+        "chapter_end": 42
+      }
+    ]
+  },
+  {
+    "day": 353,
+    "date_mmdd": "12-19",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "히브리서",
+        "chapter_start": 11,
+        "chapter_end": 13
+      },
+      {
+        "book": "시편",
+        "chapter_start": 43,
+        "chapter_end": 43
+      }
+    ]
+  },
+  {
+    "day": 354,
+    "date_mmdd": "12-20",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "야고보서",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 44,
+        "chapter_end": 44
+      }
+    ]
+  },
+  {
+    "day": 355,
+    "date_mmdd": "12-21",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "야고보서",
+        "chapter_start": 4,
+        "chapter_end": 5
+      },
+      {
+        "book": "시편",
+        "chapter_start": 45,
+        "chapter_end": 45
+      }
+    ]
+  },
+  {
+    "day": 356,
+    "date_mmdd": "12-22",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "베드로전서",
+        "chapter_start": 1,
+        "chapter_end": 5
+      },
+      {
+        "book": "시편",
+        "chapter_start": 46,
+        "chapter_end": 46
+      }
+    ]
+  },
+  {
+    "day": 357,
+    "date_mmdd": "12-23",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "베드로후서",
+        "chapter_start": 1,
+        "chapter_end": 3
+      },
+      {
+        "book": "시편",
+        "chapter_start": 47,
+        "chapter_end": 47
+      }
+    ]
+  },
+  {
+    "day": 358,
+    "date_mmdd": "12-24",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "요한일서",
+        "chapter_start": 1,
+        "chapter_end": 5
+      },
+      {
+        "book": "시편",
+        "chapter_start": 48,
+        "chapter_end": 48
+      }
+    ]
+  },
+  {
+    "day": 359,
+    "date_mmdd": "12-25",
+    "weekday": "목",
+    "readings": [
+      {
+        "book": "요한이서",
+        "chapter_start": 1,
+        "chapter_end": 1
+      },
+      {
+        "book": "요한삼서",
+        "chapter_start": 1,
+        "chapter_end": 1
+      },
+      {
+        "book": "유다서",
+        "chapter_start": 1,
+        "chapter_end": 1
+      },
+      {
+        "book": "시편",
+        "chapter_start": 49,
+        "chapter_end": 49
+      }
+    ]
+  },
+  {
+    "day": 360,
+    "date_mmdd": "12-26",
+    "weekday": "금",
+    "readings": [
+      {
+        "book": "요한계시록",
+        "chapter_start": 1,
+        "chapter_end": 4
+      },
+      {
+        "book": "시편",
+        "chapter_start": 50,
+        "chapter_end": 50
+      }
+    ]
+  },
+  {
+    "day": 361,
+    "date_mmdd": "12-27",
+    "weekday": "토",
+    "readings": [
+      {
+        "book": "요한계시록",
+        "chapter_start": 5,
+        "chapter_end": 8
+      },
+      {
+        "book": "시편",
+        "chapter_start": 51,
+        "chapter_end": 51
+      }
+    ]
+  },
+  {
+    "day": 362,
+    "date_mmdd": "12-28",
+    "weekday": "일",
+    "readings": [
+      {
+        "book": "요한계시록",
+        "chapter_start": 9,
+        "chapter_end": 12
+      },
+      {
+        "book": "시편",
+        "chapter_start": 52,
+        "chapter_end": 52
+      }
+    ]
+  },
+  {
+    "day": 363,
+    "date_mmdd": "12-29",
+    "weekday": "월",
+    "readings": [
+      {
+        "book": "요한계시록",
+        "chapter_start": 13,
+        "chapter_end": 16
+      },
+      {
+        "book": "시편",
+        "chapter_start": 53,
+        "chapter_end": 53
+      }
+    ]
+  },
+  {
+    "day": 364,
+    "date_mmdd": "12-30",
+    "weekday": "화",
+    "readings": [
+      {
+        "book": "요한계시록",
+        "chapter_start": 17,
+        "chapter_end": 19
+      },
+      {
+        "book": "시편",
+        "chapter_start": 54,
+        "chapter_end": 54
+      }
+    ]
+  },
+  {
+    "day": 365,
+    "date_mmdd": "12-31",
+    "weekday": "수",
+    "readings": [
+      {
+        "book": "요한계시록",
+        "chapter_start": 20,
+        "chapter_end": 22
+      },
+      {
+        "book": "시편",
+        "chapter_start": 55,
+        "chapter_end": 55
+      }
+    ]
+  },
+  {
+    "day": 366,
+    "date_mmdd": "12-31",
+    "weekday": "*",
+    "leap_only": true,
+    "title": "감사 묵상일",
+    "readings": [
+      {
+        "book": "시편",
+        "chapter_start": 150,
+        "chapter_end": 150
+      }
+    ]
+  }
+]
