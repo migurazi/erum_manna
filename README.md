@@ -8,18 +8,29 @@
 
 ---
 
-## 프로젝트 상태
+## 다운로드 · 실행
 
-현재 기획 + 자료 수집 단계입니다. Flutter 구현은 아직 시작하지 않았습니다.
+**Web (설치 불필요)**: https://public_app1.gitlab.io/erum_manna/  
+브라우저에서 바로 사용. 카카오톡 공유용 짧은 링크.
+
+**최신 릴리스 (Android APK · Linux x64)**: [Releases 페이지](https://gitlab.com/public_app1/erum_manna/-/releases)  
+- **Android**: APK 다운로드 → 기기 "출처를 알 수 없는 앱" 허용 후 설치
+- **Linux**: tar.gz 압축 해제 → `manna` 실행
+
+Windows/macOS/iOS 는 Phase 2 에서 제공 예정 (플랫폼 빌드 러너·Apple 계정 확보 후).
+
+## 프로젝트 상태
 
 | 단계 | 상태 |
 |------|------|
-| 기획서 작성 | 완료 — `document/만나_성경읽기앱_기획서-1.md` |
-| 기획서 검토 | 완료 — 시편 배분/윤년/월화 누락 등 이슈 식별 |
-| 주보 이미지 수집 | 완료 — 77주(2024-11-03 ~ 2026-04-19) |
-| 성경 일정 표 크롭 | 완료 — 우측 하단 자동 추출 |
-| OCR / JSON 생성 | 진행 예정 |
-| Flutter 구현 | 진행 예정 |
+| 기획서 v3 | 완료 — `document/만나_성경읽기앱_기획서-3.md` |
+| 주보 이미지 수집·OCR | 완료 — 77주(2024-11-03 ~ 2026-04-19) |
+| 365일 스케줄 JSON | 완료 — `assets/schedule.json` (366행, 윤년 포함) |
+| 성경 본문 (개역한글 1938) | 완료 — `manna/assets/bible/krv_1938.json` 공개 도메인 |
+| Flutter MVP | 완료 — 홈·캘린더·체크·메모·통계·설정 |
+| Android/Linux/Web 빌드 | 완료 — GitLab CI 자동 배포 |
+| iOS · Windows · macOS | Phase 2 |
+| Cascade 편집·알림·다크모드 | Phase 2 |
 
 ## 저장소 구조
 

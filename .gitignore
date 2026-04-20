@@ -29,7 +29,7 @@ desktop.ini
 .pub-cache/
 .pub/
 build/
-pubspec.lock
+# pubspec.lock 은 application 에서 tracked (재현 가능한 빌드). library 일 때만 ignore.
 
 # Android
 **/android/.gradle/
