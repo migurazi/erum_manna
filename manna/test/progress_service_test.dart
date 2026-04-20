@@ -27,9 +27,11 @@ void main() {
     }
   });
 
-  /// 각 호출마다 고유 boxName — microsecondsSinceEpoch 기반 (M-3 병렬 안전성).
+  /// 각 호출마다 고유 boxName — timestamp + counter 결합 (race 방지).
+  int openSeq = 0;
   Future<ProgressService> openNewService() async {
-    final uniq = DateTime.now().microsecondsSinceEpoch;
+    openSeq++;
+    final uniq = '${DateTime.now().microsecondsSinceEpoch}_$openSeq';
     final svc = ProgressService(boxName: 'progress_test_$uniq');
     await svc.load();
     return svc;

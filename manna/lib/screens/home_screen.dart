@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../models/schedule_day.dart';
 import '../services/bible_text_service.dart';
 import '../services/note_service.dart';
@@ -156,19 +157,24 @@ class _HomeScreenState extends State<HomeScreen> {
           if (day.leapOnly) {
             return _LeapDayView(day: day);
           }
+          // 본문 아래 "함께 묵상" 리소스 섹션 (홈 전용).
           // 저작권 표기는 설정 화면의 앱 정보 섹션으로 중앙화.
-          // 홈 하단에 반복 표시하지 않음 (기록 공간 확보).
           return SingleChildScrollView(
-            child: DayView(
-              // ValueKey 에 _reloadTick 포함 → 설정에서 초기화 후 State 폐기.
-              key: ValueKey('day_${day.day}_$_reloadTick'),
-              scheduleDay: day,
-              progressService: widget.progressService,
-              noteService: widget.noteService,
-              bibleTextService: widget.bibleTextService,
-              year: DateTime.now().year,
-              headerDate: DateTime.now(),
-              isFuture: false,
+            child: Column(
+              children: [
+                DayView(
+                  // ValueKey 에 _reloadTick 포함 → 설정에서 초기화 후 State 폐기.
+                  key: ValueKey('day_${day.day}_$_reloadTick'),
+                  scheduleDay: day,
+                  progressService: widget.progressService,
+                  noteService: widget.noteService,
+                  bibleTextService: widget.bibleTextService,
+                  year: DateTime.now().year,
+                  headerDate: DateTime.now(),
+                  isFuture: false,
+                ),
+                const _MeditationResources(),
+              ],
             ),
           );
         },
@@ -236,3 +242,112 @@ class _ErrorView extends StatelessWidget {
 }
 
 // 저작권 표기는 SettingsScreen.앱 정보 섹션으로 이동.
+
+/// 오늘 본문 아래 "함께 묵상" 리소스 — 홈 전용 (DayDetail 에는 노출하지 않음).
+/// 통독 후 자연스럽게 묵상 콘텐츠로 이어지는 흐름.
+class _MeditationResources extends StatelessWidget {
+  const _MeditationResources();
+
+  static const _youtubeUrl =
+      'https://www.youtube.com/playlist?list=PL8C0g-lx4lsF9_uBJg6uIso5N_-IYy-pb';
+  static const _cafeUrl = 'http://erum.cc/board_cWKo74';
+
+  Future<void> _open(BuildContext context, String url) async {
+    try {
+      final ok =
+          await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+      if (!ok && context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('링크를 열 수 없어요.')),
+        );
+      }
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('링크를 열 수 없어요.')),
+        );
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Divider(),
+          const SizedBox(height: 8),
+          Text(
+            '함께 묵상',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 8),
+          _ResourceCard(
+            icon: Icons.play_circle_outline,
+            title: '유튜브 말씀묵상',
+            subtitle: '이룸교회 만나 플레이리스트',
+            onTap: () => _open(context, _youtubeUrl),
+          ),
+          const SizedBox(height: 8),
+          _ResourceCard(
+            icon: Icons.forum_outlined,
+            title: '만나 카페 말씀묵상',
+            subtitle: '이룸교회 게시판',
+            onTap: () => _open(context, _cafeUrl),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ResourceCard extends StatelessWidget {
+  const _ResourceCard({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(8),
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.black12),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, color: Theme.of(context).colorScheme.primary),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: Theme.of(context).textTheme.titleSmall),
+                  const SizedBox(height: 2),
+                  Text(
+                    subtitle,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+            const Icon(Icons.open_in_new, size: 16, color: Colors.black54),
+          ],
+        ),
+      ),
+    );
+  }
+}

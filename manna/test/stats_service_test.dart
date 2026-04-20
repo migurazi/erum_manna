@@ -34,8 +34,11 @@ void main() {
     } catch (_) {}
   });
 
+  int boxSeq = 0;
   Future<(ProgressService, StatsService)> newStats() async {
-    final uniq = DateTime.now().microsecondsSinceEpoch;
+    // microsecondsSinceEpoch 는 빠른 연속 호출 시 충돌 가능 → counter 결합.
+    boxSeq++;
+    final uniq = '${DateTime.now().microsecondsSinceEpoch}_$boxSeq';
     final progress = ProgressService(boxName: 'stats_$uniq');
     await progress.load();
     final stats = StatsService(

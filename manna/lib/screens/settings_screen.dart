@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../services/note_service.dart';
 import '../services/progress_service.dart';
 
@@ -97,42 +96,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
-  /// 외부 브라우저로 URL 열기 — 웹에서는 새 탭, 모바일에서는 브라우저/앱.
-  /// launch 실패 시 스낵바 안내.
-  Future<void> _openUrl(String url) async {
-    final uri = Uri.parse(url);
-    try {
-      final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
-      if (!ok && mounted) _showSnack('링크를 열 수 없어요.');
-    } catch (e) {
-      if (mounted) _showSnack('링크를 열 수 없어요.');
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('설정')),
       body: ListView(
         children: [
-          const _SectionHeader('만나 묵상 리소스'),
-          ListTile(
-            leading: const Icon(Icons.play_circle_outline),
-            title: const Text('유튜브 말씀묵상'),
-            subtitle: const Text('이룸교회 만나 플레이리스트'),
-            trailing: const Icon(Icons.open_in_new, size: 16),
-            onTap: () => _openUrl(
-              'https://www.youtube.com/playlist?list=PL8C0g-lx4lsF9_uBJg6uIso5N_-IYy-pb',
-            ),
-          ),
-          ListTile(
-            leading: const Icon(Icons.forum_outlined),
-            title: const Text('만나 카페 말씀묵상'),
-            subtitle: const Text('이룸교회 게시판'),
-            trailing: const Icon(Icons.open_in_new, size: 16),
-            onTap: () => _openUrl('http://erum.cc/board_cWKo74'),
-          ),
-
           const _SectionHeader('데이터'),
           ListTile(
             leading: const Icon(Icons.delete_outline),

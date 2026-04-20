@@ -22,8 +22,10 @@ void main() {
     } catch (_) {}
   });
 
+  int serviceSeq = 0;
   Future<NoteService> newService() async {
-    final uniq = DateTime.now().microsecondsSinceEpoch;
+    serviceSeq++;
+    final uniq = '${DateTime.now().microsecondsSinceEpoch}_$serviceSeq';
     final svc = NoteService(boxName: 'notes_test_$uniq');
     await svc.load();
     return svc;
