@@ -1,30 +1,17 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+// MannaApp smoke test. 홈 화면이 에러 없이 빌드되는지만 확인.
+// rootBundle 은 테스트 환경에서 동작하지 않을 수 있어 주입된 ScheduleService 가
+// load() 에 실패할 수 있지만 smoke 단계에선 AppBar 렌더링만 검증.
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:manna/main.dart';
+import 'package:manna/services/schedule_service.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('MannaApp renders app bar with title', (tester) async {
+    final svc = ScheduleService();
+    await tester.pumpWidget(MannaApp(scheduleService: svc));
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('만나'), findsOneWidget);
   });
 }
