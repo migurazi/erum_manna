@@ -7,6 +7,7 @@ import '../services/schedule_service.dart';
 import '../widgets/day_view.dart';
 import 'calendar_screen.dart';
 import 'notes_screen.dart';
+import 'settings_screen.dart';
 import 'stats_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -29,6 +30,11 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   late Future<ScheduleDay?> _todayFuture;
+
+  /// 설정에서 데이터 초기화 후 DayView 내부 캐시(_checked 등)를 강제 재생성하기
+  /// 위한 키 생성용 카운터 (C-2). ValueKey 의 값이 바뀌면 Flutter 가 State 를
+  /// 폐기하고 새 initState 를 호출해 캐시를 리로드한다.
+  int _reloadTick = 0;
 
   @override
   void initState() {
@@ -94,6 +100,17 @@ class _HomeScreenState extends State<HomeScreen> {
     if (mounted) setState(() {});
   }
 
+  Future<void> _openSettings() async {
+    await Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => SettingsScreen(
+        progressService: widget.progressService,
+        noteService: widget.noteService,
+      ),
+    ));
+    // 설정에서 데이터 초기화했을 수 있음 — DayView 캐시 강제 리로드 (C-2).
+    if (mounted) setState(() => _reloadTick++);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -115,6 +132,11 @@ class _HomeScreenState extends State<HomeScreen> {
             onPressed: _openCalendar,
             tooltip: '캘린더',
           ),
+          IconButton(
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: _openSettings,
+            tooltip: '설정',
+          ),
         ],
       ),
       body: FutureBuilder<ScheduleDay?>(
@@ -134,20 +156,19 @@ class _HomeScreenState extends State<HomeScreen> {
           if (day.leapOnly) {
             return _LeapDayView(day: day);
           }
+          // 저작권 표기는 설정 화면의 앱 정보 섹션으로 중앙화.
+          // 홈 하단에 반복 표시하지 않음 (기록 공간 확보).
           return SingleChildScrollView(
-            child: Column(
-              children: [
-                DayView(
-                  scheduleDay: day,
-                  progressService: widget.progressService,
-                  noteService: widget.noteService,
-                  bibleTextService: widget.bibleTextService,
-                  year: DateTime.now().year,
-                  headerDate: DateTime.now(),
-                  isFuture: false,
-                ),
-                const _CopyrightFooter(),
-              ],
+            child: DayView(
+              // ValueKey 에 _reloadTick 포함 → 설정에서 초기화 후 State 폐기.
+              key: ValueKey('day_${day.day}_$_reloadTick'),
+              scheduleDay: day,
+              progressService: widget.progressService,
+              noteService: widget.noteService,
+              bibleTextService: widget.bibleTextService,
+              year: DateTime.now().year,
+              headerDate: DateTime.now(),
+              isFuture: false,
             ),
           );
         },
@@ -214,18 +235,4 @@ class _ErrorView extends StatelessWidget {
   }
 }
 
-/// 저작권 표기 — 홈 하단에 단 한 번 노출 (M-3).
-class _CopyrightFooter extends StatelessWidget {
-  const _CopyrightFooter();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.only(bottom: 24),
-      child: Text(
-        '본문: 개역한글판 1938 · 공개 도메인',
-        style: TextStyle(color: Colors.black45, fontSize: 11),
-      ),
-    );
-  }
-}
+// 저작권 표기는 SettingsScreen.앱 정보 섹션으로 이동.
