@@ -32,11 +32,6 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   late Future<ScheduleDay?> _todayFuture;
 
-  /// 설정에서 데이터 초기화 후 DayView 내부 캐시(_checked 등)를 강제 재생성하기
-  /// 위한 키 생성용 카운터 (C-2). ValueKey 의 값이 바뀌면 Flutter 가 State 를
-  /// 폐기하고 새 initState 를 호출해 캐시를 리로드한다.
-  int _reloadTick = 0;
-
   @override
   void initState() {
     super.initState();
@@ -68,49 +63,38 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
-  Future<void> _openCalendar() async {
-    await Navigator.of(context).push(MaterialPageRoute(
-      builder: (_) => CalendarScreen(
-        scheduleService: widget.scheduleService,
-        progressService: widget.progressService,
-        noteService: widget.noteService,
-        bibleTextService: widget.bibleTextService,
-      ),
-    ));
-    if (mounted) setState(() {});
-  }
+  // 화면 전환 복귀 시 수동 setState 불필요 — ChangeNotifier 가 자동 반영.
+  Future<void> _openCalendar() => Navigator.of(context).push(MaterialPageRoute(
+        builder: (_) => CalendarScreen(
+          scheduleService: widget.scheduleService,
+          progressService: widget.progressService,
+          noteService: widget.noteService,
+          bibleTextService: widget.bibleTextService,
+        ),
+      ));
 
-  Future<void> _openStats() async {
-    await Navigator.of(context).push(MaterialPageRoute(
-      builder: (_) => StatsScreen(
-        scheduleService: widget.scheduleService,
-        progressService: widget.progressService,
-      ),
-    ));
-  }
+  Future<void> _openStats() => Navigator.of(context).push(MaterialPageRoute(
+        builder: (_) => StatsScreen(
+          scheduleService: widget.scheduleService,
+          progressService: widget.progressService,
+        ),
+      ));
 
-  Future<void> _openNotes() async {
-    await Navigator.of(context).push(MaterialPageRoute(
-      builder: (_) => NotesScreen(
-        scheduleService: widget.scheduleService,
-        progressService: widget.progressService,
-        noteService: widget.noteService,
-        bibleTextService: widget.bibleTextService,
-      ),
-    ));
-    if (mounted) setState(() {});
-  }
+  Future<void> _openNotes() => Navigator.of(context).push(MaterialPageRoute(
+        builder: (_) => NotesScreen(
+          scheduleService: widget.scheduleService,
+          progressService: widget.progressService,
+          noteService: widget.noteService,
+          bibleTextService: widget.bibleTextService,
+        ),
+      ));
 
-  Future<void> _openSettings() async {
-    await Navigator.of(context).push(MaterialPageRoute(
-      builder: (_) => SettingsScreen(
-        progressService: widget.progressService,
-        noteService: widget.noteService,
-      ),
-    ));
-    // 설정에서 데이터 초기화했을 수 있음 — DayView 캐시 강제 리로드 (C-2).
-    if (mounted) setState(() => _reloadTick++);
-  }
+  Future<void> _openSettings() => Navigator.of(context).push(MaterialPageRoute(
+        builder: (_) => SettingsScreen(
+          progressService: widget.progressService,
+          noteService: widget.noteService,
+        ),
+      ));
 
   @override
   Widget build(BuildContext context) {
@@ -159,12 +143,11 @@ class _HomeScreenState extends State<HomeScreen> {
           }
           // 본문 아래 "함께 묵상" 리소스 섹션 (홈 전용).
           // 저작권 표기는 설정 화면의 앱 정보 섹션으로 중앙화.
+          // 서비스 ChangeNotifier 덕분에 설정 초기화·외부 수정은 자동 반영.
           return SingleChildScrollView(
             child: Column(
               children: [
                 DayView(
-                  // ValueKey 에 _reloadTick 포함 → 설정에서 초기화 후 State 폐기.
-                  key: ValueKey('day_${day.day}_$_reloadTick'),
                   scheduleDay: day,
                   progressService: widget.progressService,
                   noteService: widget.noteService,

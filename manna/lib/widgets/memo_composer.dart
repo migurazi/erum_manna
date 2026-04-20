@@ -69,10 +69,12 @@ class _MemoComposerState extends State<MemoComposer> {
     final isEdit = widget.existing != null;
     return AlertDialog(
       title: Text(isEdit ? '메모 수정' : '메모 작성'),
-      // 다이얼로그 폭·높이 충분히 확보 — 좁은 입력창 피로 해소.
-      // Material 기본 AlertDialog 가 좁으므로 SizedBox 로 강제.
+      // 다이얼로그 폭 — 데스크톱/웹 에서는 충분히 넓게, 모바일에서는 화면폭의 90%
+      // 로 자동 축소 (560 고정 시 360dp 폰에서 overflow 위험 M-2).
       content: SizedBox(
-        width: 560,
+        width: MediaQuery.of(context).size.width < 620
+            ? MediaQuery.of(context).size.width * 0.9
+            : 560,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,

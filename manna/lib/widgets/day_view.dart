@@ -49,16 +49,26 @@ class _DayViewState extends State<DayView> {
     super.initState();
     _reloadChecked();
     _reloadNotes();
-    // 본문은 기본 "접힘" — 긴 장(시 119 등) 스크롤 부담 회피 (C-2).
-    // 사용자는 각 reading 의 펼치기 토글로 본문을 열 수 있다.
+    // 본문은 기본 "접힘" — 긴 장(시 119 등) 스크롤 부담 회피.
     _expanded = {
       for (int i = 0; i < widget.scheduleDay.readings.length; i++) i: false,
     };
+    // 서비스 변경 자동 반영 — 설정 초기화·다른 화면에서의 체크/메모 수정 등.
+    widget.progressService.addListener(_onProgressChanged);
+    widget.noteService.addListener(_onNotesChanged);
   }
 
   @override
   void didUpdateWidget(covariant DayView oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.progressService != widget.progressService) {
+      oldWidget.progressService.removeListener(_onProgressChanged);
+      widget.progressService.addListener(_onProgressChanged);
+    }
+    if (oldWidget.noteService != widget.noteService) {
+      oldWidget.noteService.removeListener(_onNotesChanged);
+      widget.noteService.addListener(_onNotesChanged);
+    }
     if (oldWidget.scheduleDay.day != widget.scheduleDay.day ||
         oldWidget.year != widget.year ||
         oldWidget.progressService != widget.progressService ||
@@ -66,6 +76,23 @@ class _DayViewState extends State<DayView> {
       _reloadChecked();
       _reloadNotes();
     }
+  }
+
+  @override
+  void dispose() {
+    widget.progressService.removeListener(_onProgressChanged);
+    widget.noteService.removeListener(_onNotesChanged);
+    super.dispose();
+  }
+
+  void _onProgressChanged() {
+    if (!mounted) return;
+    setState(_reloadChecked);
+  }
+
+  void _onNotesChanged() {
+    if (!mounted) return;
+    setState(_reloadNotes);
   }
 
   void _reloadChecked() {

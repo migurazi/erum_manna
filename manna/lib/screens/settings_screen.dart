@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter/material.dart';
 import '../services/note_service.dart';
 import '../services/progress_service.dart';
@@ -55,7 +56,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
       await widget.noteService.clearYear(_currentYear);
       if (!mounted) return;
       setState(() {});
-      _showSnack('$_currentYear년 데이터를 초기화했습니다.');
+      _showSnack(
+        '$_currentYear년 데이터를 초기화했습니다.',
+        duration: const Duration(seconds: 4),
+      );
     } catch (e) {
       debugPrint('reset error: $e');
       if (!mounted) return;
@@ -90,9 +94,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return result ?? false;
   }
 
-  void _showSnack(String msg) {
+  /// 알림 스낵바. duration 기본 2초, 파괴적 작업 완료 안내 등에는 4초 (M-4).
+  void _showSnack(String msg, {Duration duration = const Duration(seconds: 2)}) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(msg), duration: const Duration(seconds: 2)),
+      SnackBar(content: Text(msg), duration: duration),
     );
   }
 
@@ -112,27 +117,31 @@ class _SettingsScreenState extends State<SettingsScreen> {
             onTap: _resetCurrentYear,
           ),
 
-          const _SectionHeader('향후 추가 예정'),
-          const _DisabledTile(
-            icon: Icons.notifications_outlined,
-            label: '알림 시간',
-            subtitle: 'Phase 2',
-          ),
-          const _DisabledTile(
-            icon: Icons.text_fields,
-            label: '폰트 크기',
-            subtitle: 'Phase 2',
-          ),
-          const _DisabledTile(
-            icon: Icons.dark_mode_outlined,
-            label: '다크 모드',
-            subtitle: 'Phase 2',
-          ),
-          const _DisabledTile(
-            icon: Icons.translate,
-            label: '성경 번역 선택',
-            subtitle: '개역개정 허가 대기 중',
-          ),
+          // 향후 추가 예정 섹션은 디버그 빌드에서만 노출 (M-3).
+          // 배포 빌드에선 실사용자 혼란 방지를 위해 숨김.
+          if (!kReleaseMode) ...[
+            const _SectionHeader('향후 추가 예정 (개발용)'),
+            const _DisabledTile(
+              icon: Icons.notifications_outlined,
+              label: '알림 시간',
+              subtitle: '준비 중',
+            ),
+            const _DisabledTile(
+              icon: Icons.text_fields,
+              label: '폰트 크기',
+              subtitle: '준비 중',
+            ),
+            const _DisabledTile(
+              icon: Icons.dark_mode_outlined,
+              label: '다크 모드',
+              subtitle: '준비 중',
+            ),
+            const _DisabledTile(
+              icon: Icons.translate,
+              label: '성경 번역 선택',
+              subtitle: '준비 중',
+            ),
+          ],
 
           const _SectionHeader('앱 정보'),
           const ListTile(

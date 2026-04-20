@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show ChangeNotifier;
 import 'package:hive/hive.dart';
 import '../models/progress_entry.dart';
 import '../models/reading.dart';
@@ -7,15 +8,9 @@ import '../models/reading.dart';
 /// Box 이름: `progress`. 값은 `Map<String, dynamic>` (ProgressEntry.toMap()).
 /// TypeAdapter 대신 Map 직렬화를 사용하여 build_runner 의존성을 회피.
 ///
-/// **사용 흐름**:
-/// ```dart
-/// final svc = ProgressService();
-/// await svc.open();          // main() 에서 1회
-/// svc.isChecked(2026, 109, reading);
-/// await svc.check(2026, 109, reading);
-/// await svc.uncheck(2026, 109, reading);
-/// ```
-class ProgressService {
+/// **ChangeNotifier (C-2)**: check/uncheck/clearYear 후 [notifyListeners] 호출.
+/// UI 가 `addListener` 하여 자동 갱신 — 화면 간 수동 setState / ValueKey 트릭 제거.
+class ProgressService extends ChangeNotifier {
   static const String defaultBoxName = 'progress';
 
   final String _boxName;
@@ -66,6 +61,7 @@ class ProgressService {
       checkedAt: DateTime.now(),
     );
     await _box!.put(entry.key, entry.toMap());
+    notifyListeners();
   }
 
   /// 체크 해제.
@@ -73,6 +69,7 @@ class ProgressService {
     _requireOpen();
     final key = ProgressEntry.keyForReading(year: year, day: day, reading: reading);
     await _box!.delete(key);
+    notifyListeners();
   }
 
   /// 해당 연도·일차의 모든 체크 엔트리 조회.
@@ -141,6 +138,7 @@ class ProgressService {
       keysToDelete.add(k);
     }
     await _box!.deleteAll(keysToDelete);
+    notifyListeners();
   }
 
   void _requireOpen() {

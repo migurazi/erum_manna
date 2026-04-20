@@ -35,9 +35,21 @@ class _NotesScreenState extends State<NotesScreen> {
   void initState() {
     super.initState();
     _reload();
+    widget.noteService.addListener(_onNotesChanged);
   }
 
-  /// TODO (M-4): 연도 드롭다운 또는 좌우 화살표로 이전 연도 탐색 기능 추가.
+  @override
+  void dispose() {
+    widget.noteService.removeListener(_onNotesChanged);
+    super.dispose();
+  }
+
+  void _onNotesChanged() {
+    if (!mounted) return;
+    setState(_reload);
+  }
+
+  /// TODO: 연도 드롭다운 또는 좌우 화살표로 이전 연도 탐색 기능 추가.
   /// 현재는 올해 메모만 노출 — 연도 전환 시점(1/1) 에 이전 연도 메모 접근 불가.
   void _reload() {
     final year = DateTime.now().year;

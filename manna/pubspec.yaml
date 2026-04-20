@@ -43,6 +43,13 @@ dependencies:
   # 외부 링크 열기 — 설정 화면의 유튜브·카페 리소스.
   url_launcher: ^6.3.0
 
+  # TODO: path_provider 는 objective_c build hook 이 native-assets 필수인데,
+  # Flutter SDK 설치 경로에 공백(예: "C:\Work\2. Source\flutter")이 있으면
+  # `dart compile kernel` 호출이 셸 파싱 실패로 깨짐 (2026-04 Flutter 3.38 버그).
+  # Android/iOS 배포 시에는 Flutter SDK 를 공백 없는 경로로 옮기거나 upgrade 후
+  # path_provider: ^2.1.4 를 다시 추가할 것. 현재는 main.dart 의 _resolveHiveRoot
+  # 로 Windows/Linux/macOS 만 커버.
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

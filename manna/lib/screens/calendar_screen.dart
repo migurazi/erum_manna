@@ -38,8 +38,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
   late DateTime _currentMonth;
   late Future<void> _loadFuture;
 
-  /// 월별 상태 캐시 (M-3). 월이 바뀌면 재계산.
-  /// key = 일자(1~31), value = DayStatus.
+  /// 월별 상태 캐시. 월이 바뀌거나 ProgressService 변경 시 재계산.
   Map<int, DayStatus> _statusCache = const {};
 
   @override
@@ -47,8 +46,20 @@ class _CalendarScreenState extends State<CalendarScreen> {
     super.initState();
     final base = widget._initialMonth ?? DateTime.now();
     _currentMonth = DateTime(base.year, base.month, 1);
-    // 캘린더 자체도 schedule 로드를 명시적으로 대기 (C-1).
     _loadFuture = _initialize();
+    // 체크 기록 변경 시 현재 달 상태 캐시 재계산.
+    widget.progressService.addListener(_onProgressChanged);
+  }
+
+  @override
+  void dispose() {
+    widget.progressService.removeListener(_onProgressChanged);
+    super.dispose();
+  }
+
+  void _onProgressChanged() {
+    if (!mounted) return;
+    setState(_recomputeStatuses);
   }
 
   Future<void> _initialize() async {

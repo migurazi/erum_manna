@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show ChangeNotifier;
 import 'package:hive/hive.dart';
 import '../models/note.dart';
 import '../models/reading.dart';
@@ -6,7 +7,10 @@ import '../models/reading.dart';
 ///
 /// Hive Box 에 `Map<String, dynamic>` 형태로 저장.
 /// id 는 Note.create 시 timestamp 기반으로 자동 생성.
-class NoteService {
+///
+/// **ChangeNotifier (C-2)**: create/update/delete/clearYear 시 변경 통지.
+/// NotesScreen·DayView 가 구독하여 자동 갱신.
+class NoteService extends ChangeNotifier {
   static const String defaultBoxName = 'notes';
 
   final String _boxName;
@@ -40,6 +44,7 @@ class NoteService {
       body: trimmed,
     );
     await _box!.put(note.id, note.toMap());
+    notifyListeners();
     return note;
   }
 
@@ -55,12 +60,14 @@ class NoteService {
     final original = Note.fromMap(raw);
     final updated = original.copyWithBody(trimmed);
     await _box!.put(id, updated.toMap());
+    notifyListeners();
     return updated;
   }
 
   Future<void> delete(String id) async {
     _requireOpen();
     await _box!.delete(id);
+    notifyListeners();
   }
 
   Note? byId(String id) {
@@ -135,6 +142,7 @@ class NoteService {
       } catch (_) {}
     }
     await _box!.deleteAll(idsToDelete);
+    notifyListeners();
   }
 
   void _requireOpen() {
