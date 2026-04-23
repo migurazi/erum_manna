@@ -4,6 +4,7 @@ import 'services/bible_text_service.dart';
 import 'services/note_service.dart';
 import 'services/progress_service.dart';
 import 'services/schedule_service.dart';
+import 'services/settings_service.dart';
 import 'theme/app_theme.dart';
 import 'widgets/app_background.dart';
 
@@ -18,30 +19,47 @@ class MannaApp extends StatelessWidget {
     required this.progressService,
     required this.noteService,
     required this.bibleTextService,
+    required this.settingsService,
   });
 
   final ScheduleService scheduleService;
   final ProgressService progressService;
   final NoteService noteService;
   final BibleTextService bibleTextService;
+  final SettingsService settingsService;
 
   @override
   Widget build(BuildContext context) {
-    // 1) MannaServices 로 InheritedWidget 공급 (화면 간 prop drilling 회피).
-    // 2) MaterialApp 이 그 아래에서 라우트 트리 구성.
-    // 3) MaterialApp.builder 로 전역 AppBackground 적용.
     return MannaServices(
       scheduleService: scheduleService,
       progressService: progressService,
       noteService: noteService,
       bibleTextService: bibleTextService,
+      settingsService: settingsService,
       child: MaterialApp(
         title: '이룸교회 만나',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light(),
-        builder: (context, child) => AppBackground(
-          child: child ?? const SizedBox.shrink(),
-        ),
+        // 1) AppBackground 로 전역 배경 렌더링.
+        // 2) MediaQuery.textScaler 로 SettingsService.fontScale 실시간 반영.
+        //    ListenableBuilder 가 설정 변경 시 자동 재빌드.
+        builder: (context, child) {
+          final services = MannaServices.of(context);
+          return ListenableBuilder(
+            listenable: services.settingsService,
+            builder: (context, _) {
+              return MediaQuery(
+                data: MediaQuery.of(context).copyWith(
+                  textScaler:
+                      TextScaler.linear(services.settingsService.fontScale),
+                ),
+                child: AppBackground(
+                  child: child ?? const SizedBox.shrink(),
+                ),
+              );
+            },
+          );
+        },
         home: const HomeScreen(),
       ),
     );
@@ -60,6 +78,7 @@ class MannaServices extends InheritedWidget {
     required this.progressService,
     required this.noteService,
     required this.bibleTextService,
+    required this.settingsService,
     required super.child,
   });
 
@@ -67,10 +86,8 @@ class MannaServices extends InheritedWidget {
   final ProgressService progressService;
   final NoteService noteService;
   final BibleTextService bibleTextService;
+  final SettingsService settingsService;
 
-  /// 하위 위젯에서 서비스 접근 — context 필요.
-  /// `didChangeDependencies` 또는 `build` 내부에서 호출할 것 (initState 에서는
-  /// InheritedWidget 조회가 금지).
   static MannaServices of(BuildContext context) {
     final result = context.dependOnInheritedWidgetOfExactType<MannaServices>();
     assert(
@@ -85,5 +102,6 @@ class MannaServices extends InheritedWidget {
       !identical(scheduleService, oldWidget.scheduleService) ||
       !identical(progressService, oldWidget.progressService) ||
       !identical(noteService, oldWidget.noteService) ||
-      !identical(bibleTextService, oldWidget.bibleTextService);
+      !identical(bibleTextService, oldWidget.bibleTextService) ||
+      !identical(settingsService, oldWidget.settingsService);
 }

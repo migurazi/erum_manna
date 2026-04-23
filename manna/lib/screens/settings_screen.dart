@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../app.dart';
+import '../services/settings_service.dart';
 
 /// 설정 화면 — 기획서-3 §3-7. MVP: 데이터 초기화 + 앱 정보.
 class SettingsScreen extends StatefulWidget {
@@ -86,6 +88,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
+  /// 외부 브라우저로 URL 열기. 실패 시 스낵바.
+  Future<void> _openUrl(String url) async {
+    try {
+      final ok = await launchUrl(Uri.parse(url),
+          mode: LaunchMode.externalApplication);
+      if (!ok && mounted) _showSnack('링크를 열 수 없어요.');
+    } catch (_) {
+      if (mounted) _showSnack('링크를 열 수 없어요.');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -102,17 +115,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
             onTap: _resetCurrentYear,
           ),
 
-          // 디버그 빌드 전용 향후 기능 플레이스홀더.
+          const _SectionHeader('화면'),
+          _FontScaleSection(
+            settingsService: MannaServices.of(context).settingsService,
+          ),
+
+          // 디버그 빌드 전용 — 아직 구현 전인 항목들.
           if (!kReleaseMode) ...[
             const _SectionHeader('향후 추가 예정 (개발용)'),
             const _DisabledTile(
               icon: Icons.notifications_outlined,
               label: '알림 시간',
-              subtitle: '준비 중',
-            ),
-            const _DisabledTile(
-              icon: Icons.text_fields,
-              label: '폰트 크기',
               subtitle: '준비 중',
             ),
             const _DisabledTile(
@@ -138,10 +151,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
             title: Text('성경 본문'),
             subtitle: Text('개역한글판 1938 · 공개 도메인'),
           ),
-          const ListTile(
-            leading: Icon(Icons.church),
-            title: Text('이룸교회'),
-            subtitle: Text('erum.cc'),
+          ListTile(
+            leading: const Icon(Icons.church),
+            title: const Text('이룸교회'),
+            subtitle: const Text('erum.cc'),
+            trailing: const Icon(Icons.open_in_new, size: 16),
+            onTap: () => _openUrl('https://erum.cc/'),
           ),
           const SizedBox(height: 24),
         ],
@@ -164,6 +179,68 @@ class _SectionHeader extends StatelessWidget {
               color: Theme.of(context).colorScheme.primary,
               fontWeight: FontWeight.bold,
             ),
+      ),
+    );
+  }
+}
+
+/// 폰트 크기 선택 — RadioListTile 4단계.
+/// SettingsService 리스너 — 변경 시 setState 로 라디오 체크 상태 반영.
+class _FontScaleSection extends StatefulWidget {
+  const _FontScaleSection({required this.settingsService});
+  final SettingsService settingsService;
+
+  @override
+  State<_FontScaleSection> createState() => _FontScaleSectionState();
+}
+
+class _FontScaleSectionState extends State<_FontScaleSection> {
+  @override
+  void initState() {
+    super.initState();
+    widget.settingsService.addListener(_onChanged);
+  }
+
+  @override
+  void dispose() {
+    widget.settingsService.removeListener(_onChanged);
+    super.dispose();
+  }
+
+  void _onChanged() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final current = widget.settingsService.fontScale;
+    // Flutter 3.32+ 는 RadioGroup 이 상위에서 value/onChanged 를 관리.
+    return RadioGroup<double>(
+      groupValue: current,
+      onChanged: (v) {
+        if (v != null) widget.settingsService.setFontScale(v);
+      },
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final option in SettingsService.scaleOptions)
+            RadioListTile<double>(
+              title: Text(
+                option.label,
+                style: TextStyle(fontSize: 15 * option.scale),
+              ),
+              subtitle: Text('배율 ${option.scale}x'),
+              value: option.scale,
+              dense: true,
+            ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+            child: Text(
+              '앱 전체 글자 크기에 적용됩니다.',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ),
+        ],
       ),
     );
   }

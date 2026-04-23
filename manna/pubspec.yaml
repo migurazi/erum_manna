@@ -43,6 +43,12 @@ dependencies:
   # 외부 링크 열기 — 설정 화면의 유튜브·카페 리소스.
   url_launcher: ^6.3.0
 
+  # 폰트: google_fonts 는 path_provider 를 transitive 로 당겨 objective_c
+  # 빌드 훅이 Flutter SDK 공백 경로에서 실패하므로 제외. 대신 시스템 기본
+  # 한글 폰트 (Windows Malgun Gothic / macOS Apple SD Gothic Neo /
+  # Android·iOS Noto Sans CJK / Web 브라우저 기본) 로 Fallback.
+  # 정식 배포 시 NotoSansKR TTF 번들로 교체 고려.
+
   # TODO: path_provider 는 objective_c build hook 이 native-assets 필수인데,
   # Flutter SDK 설치 경로에 공백(예: "C:\Work\2. Source\flutter")이 있으면
   # `dart compile kernel` 호출이 셸 파싱 실패로 깨짐 (2026-04 Flutter 3.38 버그).

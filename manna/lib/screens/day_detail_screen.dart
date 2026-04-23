@@ -50,7 +50,18 @@ class _DayDetailScreenState extends State<DayDetailScreen> {
         '${widget.date.year}년 ${widget.date.month}월 ${widget.date.day}일';
 
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: AppBar(
+        title: Text(title),
+        actions: [
+          // 2-depth 이상 진입(NotesScreen → DayDetail 등) 시 홈 바로 귀환 편의.
+          IconButton(
+            icon: const Icon(Icons.home_outlined),
+            tooltip: '홈',
+            onPressed: () =>
+                Navigator.of(context).popUntil((route) => route.isFirst),
+          ),
+        ],
+      ),
       body: FutureBuilder<ScheduleDay?>(
         future: _scheduleFuture,
         builder: (context, snapshot) {

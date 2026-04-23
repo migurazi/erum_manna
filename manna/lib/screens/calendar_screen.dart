@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../app.dart';
+import '../models/reading.dart';
 import '../models/schedule_day.dart';
 import '../services/progress_service.dart';
 import '../services/schedule_service.dart';
@@ -63,21 +64,50 @@ class _CalendarScreenState extends State<CalendarScreen> {
       final date = DateTime(_currentMonth.year, _currentMonth.month, d);
       final dayNum = ScheduleService.dayOfYearFor(date);
       final schedule = services.scheduleService.forDay(dayNum);
-      final checked = (schedule == null)
+      final totalUnits = _totalChapterUnits(schedule);
+      final checkedUnits = (schedule == null)
           ? 0
-          : services.progressService.checkedCountForDay(
-              date.year,
-              dayNum,
-              schedule.readings,
-            );
+          : _checkedChapterUnits(
+              services.progressService, date.year, dayNum, schedule.readings);
       cache[d] = computeDayStatus(
         date: date,
         schedule: schedule,
-        checkedCount: checked,
+        totalUnits: totalUnits,
+        checkedUnits: checkedUnits,
         today: today,
       );
     }
     _statusCache = cache;
+  }
+
+  /// schedule 의 총 장(unit) 수. verse 분할은 1 unit, 다중 장은 장 수.
+  int _totalChapterUnits(ScheduleDay? schedule) {
+    if (schedule == null) return 0;
+    var sum = 0;
+    for (final r in schedule.readings) {
+      sum += r.hasVerseRange ? 1 : (r.chapterEnd - r.chapterStart + 1);
+    }
+    return sum;
+  }
+
+  int _checkedChapterUnits(
+    ProgressService progress,
+    int year,
+    int day,
+    List<Reading> readings,
+  ) {
+    var sum = 0;
+    for (final r in readings) {
+      if (r.hasVerseRange) {
+        if (progress.isChecked(year, day, r)) sum++;
+      } else {
+        for (int c = r.chapterStart; c <= r.chapterEnd; c++) {
+          final unit = Reading(book: r.book, chapterStart: c, chapterEnd: c);
+          if (progress.isChecked(year, day, unit)) sum++;
+        }
+      }
+    }
+    return sum;
   }
 
   void _onProgressChanged() {
@@ -95,6 +125,17 @@ class _CalendarScreenState extends State<CalendarScreen> {
   void _goNextMonth() {
     setState(() {
       _currentMonth = DateTime(_currentMonth.year, _currentMonth.month + 1, 1);
+      _recomputeStatuses();
+    });
+  }
+
+  /// 오늘이 속한 달로 즉시 이동.
+  void _goToday() {
+    final now = DateTime.now();
+    final target = DateTime(now.year, now.month, 1);
+    if (target == _currentMonth) return; // 이미 해당 달.
+    setState(() {
+      _currentMonth = target;
       _recomputeStatuses();
     });
   }
@@ -133,6 +174,13 @@ class _CalendarScreenState extends State<CalendarScreen> {
           ],
         ),
         centerTitle: true,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.today_outlined),
+            onPressed: _goToday,
+            tooltip: '오늘',
+          ),
+        ],
       ),
       body: FutureBuilder<void>(
         future: _loadFuture,
@@ -232,21 +280,29 @@ class _WeekdayHeader extends StatelessWidget {
 /// 날짜 상태 (기획서-3 §3-2).
 enum DayStatus { complete, partial, none, future }
 
-/// 체크 상태 계산 순수 함수 — UI 외부에서도 호출 가능, 테스트 단순화.
+/// 체크 상태 계산 순수 함수 — 장 단위(chapter unit) 기준.
+///
+/// 별표(future) 의미: **미래 날짜인데 체크가 있음** → "미리 읽음" 강조.
+/// 과거·오늘의 미체크는 none, 미래의 미체크도 none (시각 소음 회피).
 DayStatus computeDayStatus({
   required DateTime date,
   required ScheduleDay? schedule,
-  required int checkedCount,
+  required int totalUnits,
+  required int checkedUnits,
   required DateTime today,
 }) {
-  if (schedule == null) return DayStatus.none;
-  final total = schedule.readings.length;
+  if (schedule == null || totalUnits == 0) return DayStatus.none;
   final todayDate = DateTime(today.year, today.month, today.day);
   final dateOnly = DateTime(date.year, date.month, date.day);
   final isFuture = dateOnly.isAfter(todayDate);
 
-  if (checkedCount == total && total > 0) return DayStatus.complete;
-  if (checkedCount == 0) return isFuture ? DayStatus.future : DayStatus.none;
+  if (isFuture) {
+    // 미래 날짜: 체크 있으면 "미리 읽음" 별표, 없으면 아무 표시 없음.
+    return checkedUnits > 0 ? DayStatus.future : DayStatus.none;
+  }
+  // 과거·오늘: 일반 진행 상태.
+  if (checkedUnits == totalUnits) return DayStatus.complete;
+  if (checkedUnits == 0) return DayStatus.none;
   return DayStatus.partial;
 }
 

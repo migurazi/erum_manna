@@ -168,9 +168,12 @@ class _ErrorView extends StatelessWidget {
         children: [
           const Text('데이터를 불러오는 중 문제가 발생했어요.'),
           const SizedBox(height: 4),
-          const Text(
+          Text(
             '(스케줄 또는 성경 본문 에셋 로드 실패)',
-            style: TextStyle(color: Colors.black54, fontSize: 12),
+            style: Theme.of(context)
+                .textTheme
+                .bodySmall
+                ?.copyWith(color: Colors.black54),
           ),
           const SizedBox(height: 16),
           FilledButton(onPressed: onRetry, child: const Text('다시 시도')),

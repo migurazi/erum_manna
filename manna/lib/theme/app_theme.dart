@@ -43,22 +43,28 @@ class AppTheme {
       onError: Colors.white,
     );
 
+    // 한글 폰트 — 시스템 기본 Gothic (Malgun/Apple SD/Noto CJK) 에 위임.
+    // 명시 fontFamily 지정 시 번들되지 않은 플랫폼에서 폰트 없음 경고 발생.
+    final baseTextTheme = base.textTheme.apply(
+      bodyColor: AppColors.text,
+      displayColor: AppColors.text,
+    );
+
     return base.copyWith(
       colorScheme: colorScheme,
-      // Scaffold 자체는 투명 — 전역 AppBackground (MaterialApp.builder) 가 그리는
-      // 크림 그라데이션 + 점 텍스처가 모든 화면에서 같이 보이도록.
       scaffoldBackgroundColor: Colors.transparent,
-      // 본문 가독성 위주 — 세리프로 강조하되 밀도 작은 곳은 sans.
-      textTheme: base.textTheme.apply(
-        bodyColor: AppColors.text,
-        displayColor: AppColors.text,
-      ),
+      textTheme: baseTextTheme,
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.background,
         foregroundColor: AppColors.text,
         elevation: 0,
         scrolledUnderElevation: 1,
         centerTitle: false,
+        titleTextStyle: TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.w600,
+          color: AppColors.text,
+        ),
       ),
       dividerTheme: const DividerThemeData(
         color: Color(0xFFE8E0CC),

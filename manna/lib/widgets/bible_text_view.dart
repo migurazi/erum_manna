@@ -53,11 +53,16 @@ class BibleTextView extends StatelessWidget {
     );
   }
 
-  Widget _missingNotice(String msg) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        child: Text(
-          msg,
-          style: const TextStyle(color: Colors.black54, fontSize: 13),
+  Widget _missingNotice(String msg) => Builder(
+        builder: (context) => Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Text(
+            msg,
+            style: Theme.of(context)
+                .textTheme
+                .bodySmall
+                ?.copyWith(color: Colors.black54),
+          ),
         ),
       );
 }
@@ -93,27 +98,26 @@ class _ChapterBlock extends StatelessWidget {
               ),
         ),
         const SizedBox(height: 4),
-        SelectableText.rich(
-          TextSpan(
-            children: [
-              for (final v in chapter.verses) ...[
-                TextSpan(
-                  text: '${v.verse} ',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.bold,
-                    // L-1: amber 는 흰 배경 대비 WCAG 미달 — 회색 계열로.
-                    color: Colors.grey.shade600,
-                  ),
-                ),
-                TextSpan(
-                  text: '${v.text} ',
-                  style: const TextStyle(fontSize: 15, height: 1.55),
-                ),
+        Builder(builder: (context) {
+          final bodyStyle =
+              Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.55);
+          final verseNumStyle = Theme.of(context)
+              .textTheme
+              .labelSmall
+              ?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.grey.shade600);
+          return SelectableText.rich(
+            TextSpan(
+              children: [
+                for (final v in chapter.verses) ...[
+                  TextSpan(text: '${v.verse} ', style: verseNumStyle),
+                  TextSpan(text: '${v.text} ', style: bodyStyle),
+                ],
               ],
-            ],
-          ),
-        ),
+            ),
+          );
+        }),
       ],
     );
   }

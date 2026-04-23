@@ -7,6 +7,7 @@ import 'services/bible_text_service.dart';
 import 'services/note_service.dart';
 import 'services/progress_service.dart';
 import 'services/schedule_service.dart';
+import 'services/settings_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,14 +23,20 @@ Future<void> main() async {
   final progressService = ProgressService();
   final noteService = NoteService();
   final bibleTextService = BibleTextService();
-  // Hive box 두 개 병렬 초기화 (L-2).
-  await Future.wait([progressService.load(), noteService.load()]);
+  final settingsService = SettingsService();
+  // Hive box 세 개 병렬 초기화.
+  await Future.wait([
+    progressService.load(),
+    noteService.load(),
+    settingsService.load(),
+  ]);
 
   runApp(MannaApp(
     scheduleService: scheduleService,
     progressService: progressService,
     noteService: noteService,
     bibleTextService: bibleTextService,
+    settingsService: settingsService,
   ));
 }
 
